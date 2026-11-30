@@ -566,6 +566,169 @@
       font-weight: 500;
       color: rgb(167, 243, 208);
     }
+
+    /* Experience timeline */
+    .exp-timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .exp-entry {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.75rem 1fr;
+      grid-template-areas: "rail when" "rail body";
+      column-gap: 1.25rem;
+      padding-bottom: 4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .exp-entry {
+        grid-template-columns: 12rem 4rem 1fr;
+        grid-template-areas: "when rail body";
+        column-gap: 1.5rem;
+        padding-bottom: 5rem;
+      }
+    }
+
+    .exp-when { grid-area: when; padding-bottom: 1rem; }
+    .exp-rail { grid-area: rail; position: relative; display: flex; justify-content: center; }
+    .exp-body { grid-area: body; min-width: 0; }
+
+    @media (min-width: 1024px) {
+      .exp-when { padding-top: 0.35rem; padding-bottom: 0; text-align: right; }
+      .exp-when p:last-child { justify-content: flex-end; }
+    }
+
+    /* the line runs through every entry and fades out after the last one */
+    .exp-rail::before {
+      content: "";
+      position: absolute;
+      top: 0.9rem;
+      bottom: -4rem;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .exp-entry.is-current .exp-rail::before {
+      background: linear-gradient(to bottom, #67e8f9, rgba(167, 139, 250, 0.6) 60%, rgba(255, 255, 255, 0.12));
+    }
+
+    .exp-entry.is-last .exp-rail::before {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.12), transparent);
+    }
+
+    .exp-node {
+      position: relative;
+      z-index: 1;
+      margin-top: 0.55rem;
+      height: 0.85rem;
+      width: 0.85rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: #000;
+    }
+
+    .exp-entry.is-current .exp-node {
+      border-color: #67e8f9;
+      background: #67e8f9;
+      box-shadow: 0 0 0 6px rgba(103, 232, 249, 0.15), 0 0 24px rgba(34, 211, 238, 0.7);
+    }
+
+    .exp-entry.is-current .exp-node::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      border: 1px solid rgba(103, 232, 249, 0.6);
+      animation: expPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes expPulse {
+      from { transform: scale(1); opacity: 0.9; }
+      to { transform: scale(2.2); opacity: 0; }
+    }
+
+    .exp-years {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: rgb(161, 161, 170);
+    }
+
+    .exp-entry.is-current .exp-years {
+      background: linear-gradient(90deg, #ffffff, #67e8f9 60%, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @media (min-width: 1024px) {
+      .exp-years { font-size: 1.875rem; }
+    }
+
+    .exp-company {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    @media (min-width: 768px) {
+      .exp-company { font-size: 2.5rem; }
+    }
+
+    .exp-current {
+      border-radius: 9999px;
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      background: rgba(34, 211, 238, 0.1);
+      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #a5f3fc;
+    }
+
+    .exp-app {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.25rem 0.85rem 0.25rem 0.3rem;
+      font-size: 0.85rem;
+      color: rgb(212, 212, 216);
+      transition: border-color 200ms ease, color 200ms ease;
+    }
+
+    .exp-app:hover {
+      border-color: color-mix(in srgb, var(--c1) 50%, transparent);
+      color: #fff;
+    }
+
+    .exp-app:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 2px;
+    }
+
+    .exp-app-icon {
+      display: flex;
+      height: 1.6rem;
+      width: 1.6rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.45rem;
+      background: linear-gradient(145deg, var(--c1), var(--c2));
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .exp-entry.is-current .exp-node::after { animation: none; }
+    }
   </style>
 </head>
 
@@ -1134,46 +1297,37 @@
     </section>
 
     <!-- EXPERIENCE SECTION -->
-    <section id="experience" class="px-6 py-24">
-      <div class="mx-auto max-w-6xl">
-        <div class="mb-14 text-center">
-          <h2 class="mb-4 text-4xl font-bold md:text-5xl">
+    <section id="experience" class="relative overflow-hidden px-6 py-24 md:py-28">
+      <div class="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+
+      <div class="relative mx-auto max-w-6xl">
+        <div class="mb-16 text-center">
+          <h2 class="mb-5 text-4xl font-bold md:text-5xl">
             Professional Experience
           </h2>
-
-          <p class="mx-auto max-w-3xl text-lg leading-8 text-gray-400">
-            My professional journey has spanned startups, product companies, consulting engagements, and global organizations. Along the way, I've contributed to products across diverse industries, collaborated with cross-functional teams, and gradually evolved from developing individual features to leading technical initiatives and engineering decisions.
+          <p class="mx-auto max-w-2xl text-lg leading-8 text-gray-400">
+            From my first iOS role in Pune to leading iOS delivery today, across product companies and client studios.
           </p>
         </div>
 
-        <div class="relative mx-auto max-w-5xl">
-          <div class="absolute left-4 top-0 hidden h-full w-px bg-gradient-to-b from-cyan-300/80 via-zinc-700/80 to-transparent md:block"></div>
+        <ol class="exp-timeline">
+          <li class="exp-entry is-current">
+            <div class="exp-when">
+              <p class="exp-years font-display">2024 – Now</p>
+              <p class="mt-2 text-sm text-zinc-400">Dec 2024 – Present</p>
+              <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Remote · Hyderabad</p>
+            </div>
 
-          <div class="space-y-8">
-            <article class="group relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-zinc-900 via-zinc-900 to-cyan-950/35 p-6 md:p-8 text-left shadow-2xl shadow-black/30 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-cyan-950/20 md:ml-14">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-cyan-300 bg-black shadow-[0_0_28px_rgba(34,211,238,0.55)] md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300"></span></span>
+            <div class="exp-rail" aria-hidden="true"><span class="exp-node"></span></div>
 
-
-              <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-2xl font-semibold tracking-tight text-white transition duration-300 group-hover:text-cyan-100">
-                    Ayrin Digital
-                  </h3>
-
-                  <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Lead Engineer, iOS
-                  </p>
-                </div>
-
-                <div class="flex flex-col gap-2 md:items-end">
-                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Dec 2024 – Present</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Remote · Hyderabad</span>
-                </div>
+            <div class="exp-body">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h3 class="exp-company font-display">Ayrin Digital</h3>
+                <span class="exp-current">Current role</span>
               </div>
+              <p class="mt-2 text-lg font-medium text-cyan-200/90">Lead Engineer, iOS</p>
 
-              <ul class="space-y-3 leading-7 text-gray-300">
+              <ul class="mt-6 max-w-3xl space-y-3 leading-7 text-zinc-300">
                 <li class="exp-point">Lead iOS within a 15–20 person cross-functional delivery team, owning architecture and technical direction for client apps.</li>
                 <li class="exp-point">Built Supra Human, a fitness training app, from scratch, taking it from architecture to App Store launch.</li>
                 <li class="exp-point">Work with clients on requirements, RFP analysis, scoping, estimates, and technical proposals before development begins.</li>
@@ -1181,132 +1335,141 @@
                 <li class="exp-point">Set up CI/CD with Xcode Cloud to automate builds and App Store releases.</li>
                 <li class="exp-point">Use Claude for AI-assisted development to speed up delivery across the iOS workflow.</li>
               </ul>
-            </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
-
-
-              <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-2xl font-semibold tracking-tight text-white transition duration-300 group-hover:text-cyan-100">
-                    Atomic Dev
-                  </h3>
-
-                  <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Senior Software Engineer
-                  </p>
-                </div>
-
-                <div class="flex flex-col gap-2 md:items-end">
-                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Aug 2023 – Nov 2024</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Remote · Hyderabad</span>
+              <div class="mt-7">
+                <p class="mb-3 text-sm text-zinc-500">App I worked on</p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="#projects" class="exp-app" style="--c1:#22c55e;--c2:#065f46;"><span class="exp-app-icon" aria-hidden="true">SH</span>Supra Human</a>
                 </div>
               </div>
+            </div>
+          </li>
+          <li class="exp-entry">
+            <div class="exp-when">
+              <p class="exp-years font-display">2023 – 24</p>
+              <p class="mt-2 text-sm text-zinc-400">Aug 2023 – Nov 2024</p>
+              <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Remote · Hyderabad</p>
+            </div>
 
-              <ul class="space-y-3 leading-7 text-gray-300">
+            <div class="exp-rail" aria-hidden="true"><span class="exp-node"></span></div>
+
+            <div class="exp-body">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h3 class="exp-company font-display">Atomic Dev</h3>
+              </div>
+              <p class="mt-2 text-lg font-medium text-cyan-200/90">Senior Software Engineer</p>
+
+              <ul class="mt-6 max-w-3xl space-y-3 leading-7 text-zinc-300">
                 <li class="exp-point">Built Atoms, the official Atomic Habits app, from scratch; it has 50K+ users and a 4.8-star average across 11K App Store ratings.</li>
                 <li class="exp-point">Launched the Apple Watch app and 4+ iOS and watchOS widgets built with WidgetKit.</li>
                 <li class="exp-point">Improved code quality and development workflows with a focus on Clean Architecture.</li>
               </ul>
-            </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
-
-
-              <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-2xl font-semibold tracking-tight text-white transition duration-300 group-hover:text-cyan-100">
-                    Expedia Group
-                  </h3>
-
-                  <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Mobile Engineer II
-                  </p>
-                </div>
-
-                <div class="flex flex-col gap-2 md:items-end">
-                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Oct 2022 – Aug 2023</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Gurugram</span>
+              <div class="mt-7">
+                <p class="mb-3 text-sm text-zinc-500">App I worked on</p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="#projects" class="exp-app" style="--c1:#a855f7;--c2:#4c1d95;"><span class="exp-app-icon" aria-hidden="true">At</span>Atoms</a>
                 </div>
               </div>
+            </div>
+          </li>
+          <li class="exp-entry">
+            <div class="exp-when">
+              <p class="exp-years font-display">2022 – 23</p>
+              <p class="mt-2 text-sm text-zinc-400">Oct 2022 – Aug 2023</p>
+              <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Gurugram</p>
+            </div>
 
-              <ul class="space-y-3 leading-7 text-gray-300">
+            <div class="exp-rail" aria-hidden="true"><span class="exp-node"></span></div>
+
+            <div class="exp-body">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h3 class="exp-company font-display">Expedia Group</h3>
+              </div>
+              <p class="mt-2 text-lg font-medium text-cyan-200/90">Mobile Engineer II</p>
+
+              <ul class="mt-6 max-w-3xl space-y-3 leading-7 text-zinc-300">
                 <li class="exp-point">Built the seat selection, bag selection, and add-ons features in the flight booking flow of the Expedia iOS app.</li>
                 <li class="exp-point">Worked on app improvements for performance and stability: profiling with Instruments, refactoring, and fixing memory leaks and retain cycles.</li>
                 <li class="exp-point">Worked with product, design, and QA in an Agile team to ship features to production.</li>
               </ul>
-            </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
-
-
-              <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-2xl font-semibold tracking-tight text-white transition duration-300 group-hover:text-cyan-100">
-                    Mutual Mobile
-                  </h3>
-
-                  <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Associate Software Engineer → Software Engineer
-                  </p>
-                </div>
-
-                <div class="flex flex-col gap-2 md:items-end">
-                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Mar 2019 – Sep 2022</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Hyderabad</span>
+              <div class="mt-7">
+                <p class="mb-3 text-sm text-zinc-500">App I worked on</p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="#projects" class="exp-app" style="--c1:#0ea5e9;--c2:#0c4a6e;"><span class="exp-app-icon" aria-hidden="true">Ex</span>Expedia</a>
                 </div>
               </div>
+            </div>
+          </li>
+          <li class="exp-entry">
+            <div class="exp-when">
+              <p class="exp-years font-display">2019 – 22</p>
+              <p class="mt-2 text-sm text-zinc-400">Mar 2019 – Sep 2022</p>
+              <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Hyderabad</p>
+            </div>
 
-              <ul class="space-y-3 leading-7 text-gray-300">
+            <div class="exp-rail" aria-hidden="true"><span class="exp-node"></span></div>
+
+            <div class="exp-body">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h3 class="exp-company font-display">Mutual Mobile</h3>
+              </div>
+              <p class="mt-2 text-lg font-medium text-cyan-200/90">Associate Software Engineer → Software Engineer</p>
+
+              <ul class="mt-6 max-w-3xl space-y-3 leading-7 text-zinc-300">
                 <li class="exp-point">Delivered 7+ client iOS apps across fintech, mobility, government, audio, and energy.</li>
                 <li class="exp-point">Built Hay House Unlimited Audio, ERCOT, and Crustacean Nation from scratch.</li>
                 <li class="exp-point">Led iOS development across client projects through to production release.</li>
                 <li class="exp-point">Worked directly with clients to gather requirements and deliver projects on schedule.</li>
                 <li class="exp-point">Improved scalability by introducing better architecture and reusable components.</li>
               </ul>
-            </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
-
-
-              <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-2xl font-semibold tracking-tight text-white transition duration-300 group-hover:text-cyan-100">
-                    Relfor Labs
-                  </h3>
-
-                  <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Associate Software Engineer
-                  </p>
-                </div>
-
-                <div class="flex flex-col gap-2 md:items-end">
-                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Mar 2017 – Feb 2019</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Pune</span>
+              <div class="mt-7">
+                <p class="mb-3 text-sm text-zinc-500">Apps I worked on</p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="#projects" class="exp-app" style="--c1:#14b8a6;--c2:#134e4a;"><span class="exp-app-icon" aria-hidden="true">Fi</span>Fi Money</a>
+                  <a href="#projects" class="exp-app" style="--c1:#fb923c;--c2:#7c2d12;"><span class="exp-app-icon" aria-hidden="true">Dw</span>Dealerware</a>
+                  <a href="#projects" class="exp-app" style="--c1:#3b82f6;--c2:#1e3a8a;"><span class="exp-app-icon" aria-hidden="true">TC</span>TransCore</a>
+                  <a href="#projects" class="exp-app" style="--c1:#ec4899;--c2:#831843;"><span class="exp-app-icon" aria-hidden="true">HH</span>Hay House</a>
+                  <a href="#projects" class="exp-app" style="--c1:#eab308;--c2:#713f12;"><span class="exp-app-icon" aria-hidden="true">Er</span>ERCOT</a>
+                  <a href="#projects" class="exp-app" style="--c1:#06b6d4;--c2:#164e63;"><span class="exp-app-icon" aria-hidden="true">BF</span>BassForecast</a>
+                  <a href="#projects" class="exp-app" style="--c1:#f472b6;--c2:#701a75;"><span class="exp-app-icon" aria-hidden="true">CN</span>Crustacean Nation</a>
                 </div>
               </div>
+            </div>
+          </li>
+          <li class="exp-entry is-last">
+            <div class="exp-when">
+              <p class="exp-years font-display">2017 – 19</p>
+              <p class="mt-2 text-sm text-zinc-400">Mar 2017 – Feb 2019</p>
+              <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Pune</p>
+            </div>
 
-              <ul class="space-y-3 leading-7 text-gray-300">
+            <div class="exp-rail" aria-hidden="true"><span class="exp-node"></span></div>
+
+            <div class="exp-body">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h3 class="exp-company font-display">Relfor Labs</h3>
+              </div>
+              <p class="mt-2 text-lg font-medium text-cyan-200/90">Associate Software Engineer</p>
+
+              <ul class="mt-6 max-w-3xl space-y-3 leading-7 text-zinc-300">
                 <li class="exp-point">Built multiple iOS apps from scratch using Swift and UIKit, including CurbTown, a last-mile delivery platform.</li>
                 <li class="exp-point">Led feature modules and built custom map navigation with MapKit and Core Location.</li>
                 <li class="exp-point">Integrated APIs in collaboration with backend teams.</li>
                 <li class="exp-point">Introduced Appium for iOS test automation and trained the QA team to use it.</li>
               </ul>
-            </article>
-          </div>
-        </div>
+
+              <div class="mt-7">
+                <p class="mb-3 text-sm text-zinc-500">App I worked on</p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="#projects" class="exp-app" style="--c1:#818cf8;--c2:#312e81;"><span class="exp-app-icon" aria-hidden="true">CT</span>CurbTown</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
