@@ -316,48 +316,6 @@
       .hero-name { animation: none; }
     }
 
-    /* Skills */
-    .skill-card {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(var(--accent), 0.14), transparent 45%),
-        linear-gradient(160deg, rgba(24, 24, 27, 0.95), rgba(9, 9, 11, 0.98));
-      transition: border-color 300ms ease, transform 300ms ease;
-    }
-
-    .skill-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 2rem auto 2rem;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(var(--accent), 0.8), transparent);
-    }
-
-    .skill-card:hover {
-      border-color: rgba(var(--accent), 0.35);
-      transform: translateY(-4px);
-    }
-
-    .skill-icon {
-      border: 1px solid rgba(var(--accent), 0.35);
-      background: rgba(var(--accent), 0.10);
-      color: rgb(var(--accent));
-    }
-
-    .skill-chip {
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      background: rgba(0, 0, 0, 0.45);
-      padding: 0.3rem 0.8rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: rgb(228, 228, 231);
-      transition: border-color 200ms ease, color 200ms ease;
-    }
-
-    .skill-card:hover .skill-chip {
-      border-color: rgba(var(--accent), 0.25);
-    }
 
     /* Experience points */
     .exp-point {
@@ -1036,6 +994,143 @@
       outline: 2px solid #67e8f9;
       outline-offset: 4px;
     }
+
+    /* Skills: core stack */
+    .core-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (min-width: 768px) {
+      .core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .core-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .core-tile { min-height: 8.5rem; }
+    }
+
+    .core-tile {
+      position: relative;
+      display: flex;
+      min-height: 6.5rem;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(103, 232, 249, 0.18);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.20), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(167, 139, 250, 0.16), transparent 55%),
+        #0a0d12;
+      padding: 1.1rem 1.1rem 1rem;
+      transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+    }
+
+    .core-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0 1rem auto 1rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.9), transparent);
+    }
+
+    .core-tile:hover {
+      transform: translateY(-4px);
+      border-color: rgba(103, 232, 249, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(34, 211, 238, 0.12);
+    }
+
+    .core-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #ffffff, #cffafe 55%, #a5f3fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @media (min-width: 1024px) {
+      .core-name { font-size: 1.35rem; }
+    }
+
+    .core-role {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: rgb(161, 161, 170);
+    }
+
+    /* Skills: spec sheet */
+    .spec-sheet {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(160deg, rgba(24, 24, 27, 0.7), rgba(9, 9, 11, 0.9));
+    }
+
+    .spec-row {
+      display: grid;
+      gap: 0.9rem;
+      padding: 1.25rem 1.25rem;
+      transition: background-color 200ms ease;
+    }
+
+    .spec-row + .spec-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .spec-row:hover {
+      background: rgba(var(--accent), 0.04);
+    }
+
+    @media (min-width: 768px) {
+      .spec-row {
+        grid-template-columns: 14rem 1fr;
+        align-items: center;
+        padding: 1.25rem 1.75rem;
+      }
+    }
+
+    .spec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .spec-icon {
+      display: flex;
+      height: 2.1rem;
+      width: 2.1rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(var(--accent), 0.35);
+      background: rgba(var(--accent), 0.10);
+      color: rgb(var(--accent));
+    }
+
+    .spec-chip {
+      border-radius: 9999px;
+      border: 1px solid rgba(var(--accent), 0.22);
+      background: rgba(var(--accent), 0.06);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.875rem;
+      color: rgb(228, 228, 231);
+      transition: border-color 200ms ease, color 200ms ease;
+    }
+
+    .spec-row:hover .spec-chip {
+      border-color: rgba(var(--accent), 0.4);
+    }
   </style>
 </head>
 
@@ -1335,142 +1430,143 @@
     </section>
 
     <!-- SKILLS SECTION -->
-    <section id="skills" class="px-6 py-24">
-      <div class="mx-auto max-w-6xl">
+    <section id="skills" class="relative overflow-hidden px-6 py-24 md:py-28">
+      <div class="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-6xl">
         <div class="mb-14 text-center">
-          <h2 class="mb-6 text-4xl font-bold md:text-5xl">
+          <h2 class="mb-5 text-4xl font-bold md:text-5xl">
             Skills
           </h2>
-
-          <p class="mx-auto max-w-3xl text-lg leading-8 text-gray-400">
-            What I bring to a team, from leading delivery with clients to writing the Swift that ships.
+          <p class="mx-auto max-w-2xl text-lg leading-8 text-gray-400">
+            The tools I use to design, build, and ship iOS apps.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Leadership -->
-          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 103, 232, 249;">
-            <div class="mb-5 flex items-center gap-4">
-              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2" />
-                  <path d="M2.5 20C2.5 16.4 5.4 14 9 14C12.6 14 15.5 16.4 15.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  <path d="M16 4.5C17.7 5 19 6.6 19 8.5C19 10.4 17.7 12 16 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  <path d="M18 14.5C20.1 15.3 21.5 17.3 21.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-              </div>
-              <h3 class="text-2xl font-semibold text-white">Leadership &amp; Delivery</h3>
-            </div>
-
-            <p class="mb-6 leading-7 text-zinc-300">
-              I lead iOS on a cross-functional delivery team, run code reviews, mentor engineers, and work with clients from the first RFP to the App Store release.
-            </p>
-
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-chip">Team Leadership</span>
-              <span class="skill-chip">Mentoring</span>
-              <span class="skill-chip">Code Reviews</span>
-              <span class="skill-chip">Client Scoping</span>
-              <span class="skill-chip">RFP Analysis</span>
-              <span class="skill-chip">Estimation</span>
-              <span class="skill-chip">Technical Proposals</span>
-              <span class="skill-chip">Agile Delivery</span>
-            </div>
-          </article>
-
-          <!-- iOS -->
-          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 56, 189, 248;">
-            <div class="mb-5 flex items-center gap-4">
-              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M9 2H15C16.1 2 17 2.9 17 4V20C17 21.1 16.1 22 15 22H9C7.9 22 7 21.1 7 20V4C7 2.9 7.9 2 9 2Z" stroke="currentColor" stroke-width="2" />
-                  <path d="M11 18H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-              </div>
-              <h3 class="text-2xl font-semibold text-white">iOS Development</h3>
-            </div>
-
-            <p class="mb-6 leading-7 text-zinc-300">
-              Native apps in Swift and SwiftUI across iPhone, Apple Watch, and widgets.
-            </p>
-
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-chip">Swift</span>
-              <span class="skill-chip">SwiftUI</span>
-              <span class="skill-chip">UIKit</span>
-              <span class="skill-chip">Combine</span>
-              <span class="skill-chip">Swift Concurrency</span>
-              <span class="skill-chip">Core Data</span>
-              <span class="skill-chip">watchOS</span>
-              <span class="skill-chip">WidgetKit</span>
-              <span class="skill-chip">HealthKit</span>
-              <span class="skill-chip">AVFoundation</span>
-              <span class="skill-chip">MapKit</span>
-              <span class="skill-chip">Core Location</span>
-              <span class="skill-chip">REST APIs</span>
-            </div>
-          </article>
-
-          <!-- Architecture & Quality -->
-          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 52, 211, 153;">
-            <div class="mb-5 flex items-center gap-4">
-              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
-                  <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
-                  <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
-                  <path d="M14 17.5L16.5 20L21 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <h3 class="text-2xl font-semibold text-white">Architecture &amp; Quality</h3>
-            </div>
-
-            <p class="mb-6 leading-7 text-zinc-300">
-              Clean, modular codebases that stay easy to change, backed by tests, profiling, and automated releases with Xcode Cloud.
-            </p>
-
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-chip">Clean Architecture</span>
-              <span class="skill-chip">MVVM</span>
-              <span class="skill-chip">MVC</span>
-              <span class="skill-chip">Modular Design</span>
-              <span class="skill-chip">XCTest</span>
-              <span class="skill-chip">Appium</span>
-              <span class="skill-chip">Instruments</span>
-              <span class="skill-chip">Memory Management</span>
-              <span class="skill-chip">CI/CD (Xcode Cloud)</span>
-            </div>
-          </article>
-
-          <!-- AI Engineering -->
-          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 167, 139, 250;">
-            <div class="mb-5 flex items-center gap-4">
-              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M18.5 15.5L19.3 17.7L21.5 18.5L19.3 19.3L18.5 21.5L17.7 19.3L15.5 18.5L17.7 17.7L18.5 15.5Z" fill="currentColor" />
-                </svg>
-              </div>
-              <h3 class="text-2xl font-semibold text-white">AI Engineering</h3>
-            </div>
-
-            <p class="mb-6 leading-7 text-zinc-300">
-              Claude Certified Architect. I use Claude Code and agentic workflows to speed up delivery across the iOS workflow, and integrate LLMs into products.
-            </p>
-
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-chip">Claude Code</span>
-              <span class="skill-chip">Agentic Workflows</span>
-              <span class="skill-chip">MCP</span>
-              <span class="skill-chip">LLM Integration</span>
-              <span class="skill-chip">AI-assisted Development</span>
-            </div>
-          </article>
+        <!-- Core stack -->
+        <div class="mb-6 flex items-center gap-3">
+          <h3 class="text-sm font-medium text-zinc-400">Core iOS stack</h3>
+          <span class="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent"></span>
         </div>
+        <ul class="core-grid">
+            <li class="core-tile" style="--i:0">
+              <span class="core-name font-display">Swift</span>
+              <span class="core-role">Language</span>
+            </li>
+            <li class="core-tile" style="--i:1">
+              <span class="core-name font-display">SwiftUI</span>
+              <span class="core-role">Declarative UI</span>
+            </li>
+            <li class="core-tile" style="--i:2">
+              <span class="core-name font-display">UIKit</span>
+              <span class="core-role">UI framework</span>
+            </li>
+            <li class="core-tile" style="--i:3">
+              <span class="core-name font-display">Combine</span>
+              <span class="core-role">Reactive streams</span>
+            </li>
+            <li class="core-tile" style="--i:4">
+              <span class="core-name font-display">Swift Concurrency</span>
+              <span class="core-role">async / await</span>
+            </li>
+            <li class="core-tile" style="--i:5">
+              <span class="core-name font-display">Core Data</span>
+              <span class="core-role">Persistence</span>
+            </li>
+        </ul>
 
-        <p class="mt-10 text-center text-sm leading-7 text-zinc-500">
-          Everyday tools: Xcode, Git, Jira, Firebase (Crashlytics, Analytics), APNs, CocoaPods, VS Code
-        </p>
+        <!-- Everything else -->
+        <dl class="spec-sheet mt-10">
+            <div class="spec-row" style="--accent: 56, 189, 248;">
+              <dt class="spec-label">
+                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M11 18H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                Apple frameworks
+              </dt>
+              <dd class="flex flex-wrap gap-2">
+                <span class="spec-chip">watchOS</span>
+                <span class="spec-chip">WidgetKit</span>
+                <span class="spec-chip">HealthKit</span>
+                <span class="spec-chip">AVFoundation</span>
+                <span class="spec-chip">MapKit</span>
+                <span class="spec-chip">Core Location</span>
+                <span class="spec-chip">APNs</span>
+                <span class="spec-chip">GCD</span>
+              </dd>
+            </div>
+            <div class="spec-row" style="--accent: 103, 232, 249;">
+              <dt class="spec-label">
+                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/></svg></span>
+                Architecture
+              </dt>
+              <dd class="flex flex-wrap gap-2">
+                <span class="spec-chip">Clean Architecture</span>
+                <span class="spec-chip">MVVM</span>
+                <span class="spec-chip">MVC</span>
+                <span class="spec-chip">MVP</span>
+                <span class="spec-chip">Modular Design</span>
+                <span class="spec-chip">Reusable Components</span>
+              </dd>
+            </div>
+            <div class="spec-row" style="--accent: 52, 211, 153;">
+              <dt class="spec-label">
+                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L20 6V12C20 16.5 16.6 20.3 12 21C7.4 20.3 4 16.5 4 12V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12L11 14.5L15.5 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Quality &amp; delivery
+              </dt>
+              <dd class="flex flex-wrap gap-2">
+                <span class="spec-chip">XCTest</span>
+                <span class="spec-chip">Appium</span>
+                <span class="spec-chip">Instruments</span>
+                <span class="spec-chip">Memory Management</span>
+                <span class="spec-chip">CI/CD</span>
+                <span class="spec-chip">Xcode Cloud</span>
+              </dd>
+            </div>
+            <div class="spec-row" style="--accent: 251, 191, 36;">
+              <dt class="spec-label">
+                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5L17.5 3.5L20.5 6.5L17.5 9.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8L5 19L3 21L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4L10 10M4 4V8M4 4H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                APIs &amp; tools
+              </dt>
+              <dd class="flex flex-wrap gap-2">
+                <span class="spec-chip">REST APIs</span>
+                <span class="spec-chip">Firebase</span>
+                <span class="spec-chip">Crashlytics</span>
+                <span class="spec-chip">CocoaPods</span>
+                <span class="spec-chip">Xcode</span>
+                <span class="spec-chip">Git</span>
+                <span class="spec-chip">Jira</span>
+                <span class="spec-chip">VS Code</span>
+              </dd>
+            </div>
+            <div class="spec-row" style="--accent: 167, 139, 250;">
+              <dt class="spec-label">
+                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18.5 15.5L19.3 17.7L21.5 18.5L19.3 19.3L18.5 21.5L17.7 19.3L15.5 18.5L17.7 17.7L18.5 15.5Z" fill="currentColor"/></svg></span>
+                AI engineering
+              </dt>
+              <dd class="flex flex-wrap gap-2">
+                <span class="spec-chip">Claude Code</span>
+                <span class="spec-chip">Agentic Workflows</span>
+                <span class="spec-chip">MCP</span>
+                <span class="spec-chip">LLM Integration</span>
+                <span class="spec-chip">AI-assisted Development</span>
+              </dd>
+            </div>
+            <div class="spec-row" style="--accent: 244, 114, 182;">
+              <dt class="spec-label">
+                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 20C2.5 16.4 5.4 14 9 14C12.6 14 15.5 16.4 15.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 4.5C17.7 5 19 6.6 19 8.5C19 10.4 17.7 12 16 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 14.5C20.1 15.3 21.5 17.3 21.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                Leadership
+              </dt>
+              <dd class="flex flex-wrap gap-2">
+                <span class="spec-chip">Team Leadership</span>
+                <span class="spec-chip">Mentoring</span>
+                <span class="spec-chip">Code Reviews</span>
+                <span class="spec-chip">Client Scoping</span>
+                <span class="spec-chip">RFP Analysis</span>
+                <span class="spec-chip">Estimation</span>
+                <span class="spec-chip">Technical Proposals</span>
+                <span class="spec-chip">Agile</span>
+              </dd>
+            </div>
+        </dl>
       </div>
     </section>
 
