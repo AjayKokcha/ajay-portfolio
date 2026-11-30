@@ -995,141 +995,306 @@
       outline-offset: 4px;
     }
 
-    /* Skills: core stack */
-    .core-grid {
+
+    /* Skills: Xcode-style editor */
+    .x-window {
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #16171c;
+      box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 80px rgba(34, 211, 238, 0.08);
+    }
+
+    .x-titlebar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: #1e1f25;
+      padding: 0.75rem 1rem;
+    }
+
+    .x-lights { display: inline-flex; gap: 0.5rem; }
+    .x-lights i { display: block; height: 0.75rem; width: 0.75rem; border-radius: 9999px; }
+    .x-lights i:nth-child(1) { background: #ff5f57; }
+    .x-lights i:nth-child(2) { background: #febc2e; }
+    .x-lights i:nth-child(3) { background: #28c840; }
+
+    .x-title {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgb(228, 228, 231);
+    }
+
+    .x-run {
+      display: flex;
+      height: 1.75rem;
+      width: 1.75rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgb(212, 212, 216);
+    }
+
+    .x-body {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .x-body { grid-template-columns: 14rem 1fr; }
+    }
+
+    .x-nav {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: #1a1b20;
+      padding: 0.9rem 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .x-nav { border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, 0.07); padding: 1rem 0.75rem; }
+    }
+
+    .x-nav-head {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0 0.5rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgb(161, 161, 170);
+    }
+
+    .x-nav-head svg { color: #5dd8ff; }
+
+    .x-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    @media (min-width: 768px) {
+      .x-files { flex-direction: column; flex-wrap: nowrap; gap: 0.15rem; }
+    }
+
+    .x-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: rgb(212, 212, 216);
+      text-align: left;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .x-file svg { color: #fd8c5a; }
+
+    .x-file:hover { background: rgba(255, 255, 255, 0.05); }
+
+    .x-file[aria-selected="true"] {
+      background: #2b5dd1;
+      color: #fff;
+    }
+
+    .x-file[aria-selected="true"] svg { color: #fff; }
+
+    .x-file:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 1px;
+    }
+
+    .x-editor {
+      min-width: 0;
+      background: #1f1f24;
+    }
+
+    .x-crumb {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.55rem 1.25rem;
+      font-size: 0.75rem;
+      color: rgb(113, 113, 122);
+    }
+
+    .x-pane {
+      outline: none;
+    }
+
+    .x-pane:focus-visible {
+      box-shadow: inset 0 0 0 2px rgba(103, 232, 249, 0.6);
+    }
+
+    .x-pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: #dfdfe0;
+    }
+
+    @media (min-width: 768px) {
+      .x-pre { font-size: 0.95rem; line-height: 1.85; }
+    }
+
+    .x-line {
+      display: flex;
+      padding-right: 1.25rem;
+      animation: xLineIn 360ms ease both;
+      animation-delay: calc(var(--n) * 45ms);
+    }
+
+    .x-ln {
+      width: 3rem;
+      flex-shrink: 0;
+      padding-right: 1rem;
+      text-align: right;
+      color: #5a5b62;
+      user-select: none;
+    }
+
+    .x-code { white-space: pre; }
+
+    .x-kw { color: #fc5fa3; font-weight: 600; }
+    .x-type { color: #5dd8ff; }
+    .x-mod { color: #d0a8ff; }
+    .x-prop { color: #67b7a4; }
+    .x-str { color: #fc6a5d; }
+    .x-com { color: #7f8c98; }
+    .x-doc { color: #7f8c98; font-style: italic; }
+
+    @keyframes xLineIn {
+      from { opacity: 0; transform: translateX(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .x-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: #1a1b20;
+      padding: 0.6rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .x-pane { padding: 0; }
+
+    .x-split {
+      display: grid;
+    }
+
+    @media (min-width: 1024px) {
+      .x-split { grid-template-columns: 1fr 19rem; }
+    }
+
+    .x-split .x-pre {
+      overflow-x: auto;
+      padding: 1rem 0 1.25rem;
+    }
+
+    .x-canvas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 14px 14px,
+        #18191d;
+      padding: 0.9rem 1rem 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .x-canvas { border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.06); }
+    }
+
+    .x-canvas-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      margin-bottom: 0.9rem;
+      font-size: 0.75rem;
+      color: rgb(113, 113, 122);
+    }
+
+    .x-canvas-dot {
+      height: 0.45rem;
+      width: 0.45rem;
+      border-radius: 9999px;
+      background: #28c840;
+      box-shadow: 0 0 8px rgba(40, 200, 64, 0.7);
+    }
+
+    .p-phone {
+      width: 15rem;
+      border-radius: 2.4rem;
+      background: linear-gradient(150deg, #3f3f46, #111114 40%, #2a2a2f);
+      padding: 0.45rem;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .p-screen {
+      min-height: 25rem;
+      border-radius: 2rem;
+      background: #000;
+      padding: 0.55rem 0.75rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif;
+    }
+
+    .p-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .p-island { height: 1.15rem; width: 4rem; border-radius: 9999px; background: #1c1c1f; }
+    .p-bat { height: 0.55rem; width: 1.1rem; border-radius: 0.2rem; background: #fff; }
+
+    .p-title {
+      margin: 1.1rem 0.35rem 0.7rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    .p-list {
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background: #1c1c1e;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    @media (min-width: 768px) {
-      .core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    }
-
-    @media (min-width: 1024px) {
-      .core-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-      .core-tile { min-height: 8.5rem; }
-    }
-
-    .core-tile {
-      position: relative;
+    .p-row {
       display: flex;
-      min-height: 6.5rem;
-      flex-direction: column;
-      justify-content: flex-end;
-      overflow: hidden;
-      border-radius: 1.25rem;
-      border: 1px solid rgba(103, 232, 249, 0.18);
-      background:
-        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.20), transparent 55%),
-        radial-gradient(circle at 100% 100%, rgba(167, 139, 250, 0.16), transparent 55%),
-        #0a0d12;
-      padding: 1.1rem 1.1rem 1rem;
-      transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
-    }
-
-    .core-tile::before {
-      content: "";
-      position: absolute;
-      inset: 0 1rem auto 1rem;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.9), transparent);
-    }
-
-    .core-tile:hover {
-      transform: translateY(-4px);
-      border-color: rgba(103, 232, 249, 0.45);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(34, 211, 238, 0.12);
-    }
-
-    .core-name {
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      background: linear-gradient(90deg, #ffffff, #cffafe 55%, #a5f3fc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    @media (min-width: 1024px) {
-      .core-name { font-size: 1.35rem; }
-    }
-
-    .core-role {
-      margin-top: 0.4rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
       font-size: 0.8rem;
-      color: rgb(161, 161, 170);
+      color: #f4f4f5;
+      animation: xLineIn 360ms ease both;
     }
 
-    /* Skills: spec sheet */
-    .spec-sheet {
-      overflow: hidden;
-      border-radius: 1.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: linear-gradient(160deg, rgba(24, 24, 27, 0.7), rgba(9, 9, 11, 0.9));
-    }
+    .p-row + .p-row { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+    .p-chev { color: #5a5b62; font-size: 1rem; line-height: 1; }
 
-    .spec-row {
-      display: grid;
-      gap: 0.9rem;
-      padding: 1.25rem 1.25rem;
-      transition: background-color 200ms ease;
-    }
-
-    .spec-row + .spec-row {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .spec-row:hover {
-      background: rgba(var(--accent), 0.04);
-    }
-
-    @media (min-width: 768px) {
-      .spec-row {
-        grid-template-columns: 14rem 1fr;
-        align-items: center;
-        padding: 1.25rem 1.75rem;
-      }
-    }
-
-    .spec-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .spec-icon {
-      display: flex;
-      height: 2.1rem;
-      width: 2.1rem;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: center;
-      border-radius: 0.7rem;
-      border: 1px solid rgba(var(--accent), 0.35);
-      background: rgba(var(--accent), 0.10);
-      color: rgb(var(--accent));
-    }
-
-    .spec-chip {
-      border-radius: 9999px;
-      border: 1px solid rgba(var(--accent), 0.22);
-      background: rgba(var(--accent), 0.06);
-      padding: 0.3rem 0.8rem;
-      font-size: 0.875rem;
-      color: rgb(228, 228, 231);
-      transition: border-color 200ms ease, color 200ms ease;
-    }
-
-    .spec-row:hover .spec-chip {
-      border-color: rgba(var(--accent), 0.4);
+    @media (prefers-reduced-motion: reduce) {
+      .x-line, .p-row { animation: none; }
     }
   </style>
 </head>
@@ -1431,142 +1596,103 @@
 
     <!-- SKILLS SECTION -->
     <section id="skills" class="relative overflow-hidden px-6 py-24 md:py-28">
-      <div class="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute left-1/2 top-40 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,_rgba(34,211,238,0.12),_rgba(167,139,250,0.08)_55%,_transparent)] blur-2xl"></div>
 
       <div class="relative mx-auto max-w-6xl">
-        <div class="mb-14 text-center">
+        <div class="mb-12 text-center">
           <h2 class="mb-5 text-4xl font-bold md:text-5xl">
             Skills
           </h2>
           <p class="mx-auto max-w-2xl text-lg leading-8 text-gray-400">
-            The tools I use to design, build, and ship iOS apps.
+            Written the way I work, in Swift. Open a file to explore.
           </p>
         </div>
 
-        <!-- Core stack -->
-        <div class="mb-6 flex items-center gap-3">
-          <h3 class="text-sm font-medium text-zinc-400">Core iOS stack</h3>
-          <span class="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent"></span>
-        </div>
-        <ul class="core-grid">
-            <li class="core-tile" style="--i:0">
-              <span class="core-name font-display">Swift</span>
-              <span class="core-role">Language</span>
-            </li>
-            <li class="core-tile" style="--i:1">
-              <span class="core-name font-display">SwiftUI</span>
-              <span class="core-role">Declarative UI</span>
-            </li>
-            <li class="core-tile" style="--i:2">
-              <span class="core-name font-display">UIKit</span>
-              <span class="core-role">UI framework</span>
-            </li>
-            <li class="core-tile" style="--i:3">
-              <span class="core-name font-display">Combine</span>
-              <span class="core-role">Reactive streams</span>
-            </li>
-            <li class="core-tile" style="--i:4">
-              <span class="core-name font-display">Swift Concurrency</span>
-              <span class="core-role">async / await</span>
-            </li>
-            <li class="core-tile" style="--i:5">
-              <span class="core-name font-display">Core Data</span>
-              <span class="core-role">Persistence</span>
-            </li>
+        <!-- Accessible summary of every skill -->
+        <ul class="sr-only">
+          <li>Core iOS stack: Swift, SwiftUI, UIKit, Combine, Swift Concurrency, Core Data</li>
+          <li>Apple frameworks: watchOS, WidgetKit, HealthKit, AVFoundation, MapKit, Core Location, APNs, GCD</li>
+          <li>Architecture: MVVM, MVC, MVP, Clean Architecture, Modular Design, Reusable Components</li>
+          <li>Quality &amp; delivery: XCTest, Appium, Instruments, Memory Management, Xcode Cloud</li>
+          <li>APIs &amp; tools: REST APIs, Crashlytics, Analytics, CocoaPods, Xcode, Git, Jira, VS Code</li>
+          <li>AI engineering: Claude Code, MCP, Agentic Workflows, LLM Integration, AI-assisted development</li>
+          <li>Leadership: Team Leadership, Mentoring, Code Reviews, Client Scoping, RFP Analysis, Estimation, Technical Proposals, Agile</li>
         </ul>
 
-        <!-- Everything else -->
-        <dl class="spec-sheet mt-10">
-            <div class="spec-row" style="--accent: 56, 189, 248;">
-              <dt class="spec-label">
-                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M11 18H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-                Apple frameworks
-              </dt>
-              <dd class="flex flex-wrap gap-2">
-                <span class="spec-chip">watchOS</span>
-                <span class="spec-chip">WidgetKit</span>
-                <span class="spec-chip">HealthKit</span>
-                <span class="spec-chip">AVFoundation</span>
-                <span class="spec-chip">MapKit</span>
-                <span class="spec-chip">Core Location</span>
-                <span class="spec-chip">APNs</span>
-                <span class="spec-chip">GCD</span>
-              </dd>
+        <div class="x-window" aria-hidden="false">
+          <div class="x-titlebar">
+            <span class="x-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="x-title"><span class="text-zinc-500">AjayKokcha</span> <span class="text-zinc-600">›</span> <span id="x-current">Core.swift</span></span>
+            <span class="x-run" aria-hidden="true">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5V19.5L19.5 12L7 4.5Z"/></svg>
+            </span>
+          </div>
+
+          <div class="x-body">
+            <nav class="x-nav" aria-label="Skill files">
+              <p class="x-nav-head">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7C3 5.9 3.9 5 5 5H9L11 7H19C20.1 7 21 7.9 21 9V17C21 18.1 20.1 19 19 19H5C3.9 19 3 18.1 3 17V7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                Skills
+              </p>
+              <div class="x-files" role="tablist" aria-orientation="vertical">
+                <button type="button" class="x-file" id="x-tab-0" role="tab" aria-selected="true" aria-controls="x-pane-0" tabindex="0" data-label="Core iOS stack">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Core.swift</span>
+                </button>
+                <button type="button" class="x-file" id="x-tab-1" role="tab" aria-selected="false" aria-controls="x-pane-1" tabindex="-1" data-label="Apple frameworks">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Frameworks.swift</span>
+                </button>
+                <button type="button" class="x-file" id="x-tab-2" role="tab" aria-selected="false" aria-controls="x-pane-2" tabindex="-1" data-label="Architecture">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Architecture.swift</span>
+                </button>
+                <button type="button" class="x-file" id="x-tab-3" role="tab" aria-selected="false" aria-controls="x-pane-3" tabindex="-1" data-label="Quality &amp; delivery">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Quality.swift</span>
+                </button>
+                <button type="button" class="x-file" id="x-tab-4" role="tab" aria-selected="false" aria-controls="x-pane-4" tabindex="-1" data-label="APIs &amp; tools">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Tools.swift</span>
+                </button>
+                <button type="button" class="x-file" id="x-tab-5" role="tab" aria-selected="false" aria-controls="x-pane-5" tabindex="-1" data-label="AI engineering">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>AI.swift</span>
+                </button>
+                <button type="button" class="x-file" id="x-tab-6" role="tab" aria-selected="false" aria-controls="x-pane-6" tabindex="-1" data-label="Leadership">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Leadership.swift</span>
+                </button>
+              </div>
+            </nav>
+
+            <div class="x-editor">
+              <p class="x-crumb" id="x-crumb">Core iOS stack</p>
+              <div class="x-pane" id="x-pane-0" role="tabpanel" aria-labelledby="x-tab-0" tabindex="0">
+<div class="x-split"><pre class="x-pre"><code><span class="x-line" style="--n:0"><span class="x-ln" aria-hidden="true">1</span><span class="x-code"><span class="x-kw">import</span> <span class="x-mod">SwiftUI</span></span></span><span class="x-line" style="--n:1"><span class="x-ln" aria-hidden="true">2</span><span class="x-code">&#8203;</span></span><span class="x-line" style="--n:2"><span class="x-ln" aria-hidden="true">3</span><span class="x-code"><span class="x-doc">/// The stack I use every day.</span></span></span><span class="x-line" style="--n:3"><span class="x-ln" aria-hidden="true">4</span><span class="x-code"><span class="x-kw">struct</span> <span class="x-type">CoreStack</span> {</span></span><span class="x-line" style="--n:4"><span class="x-ln" aria-hidden="true">5</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">language</span> = <span class="x-str">"Swift"</span></span></span><span class="x-line" style="--n:5"><span class="x-ln" aria-hidden="true">6</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">ui</span> = [<span class="x-str">"SwiftUI"</span>, <span class="x-str">"UIKit"</span>]</span></span><span class="x-line" style="--n:6"><span class="x-ln" aria-hidden="true">7</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">reactive</span> = <span class="x-str">"Combine"</span></span></span><span class="x-line" style="--n:7"><span class="x-ln" aria-hidden="true">8</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">concurrency</span> = <span class="x-str">"Swift Concurrency"</span></span></span><span class="x-line" style="--n:8"><span class="x-ln" aria-hidden="true">9</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">persistence</span> = <span class="x-str">"Core Data"</span></span></span><span class="x-line" style="--n:9"><span class="x-ln" aria-hidden="true">10</span><span class="x-code">}</span></span></code></pre><div class="x-canvas" aria-hidden="true"><p class="x-canvas-head"><span class="x-canvas-dot"></span>Preview</p><div class="p-phone"><div class="p-screen"><div class="p-status"><span>9:41</span><span class="p-island"></span><span class="p-bat"></span></div><p class="p-title">Core iOS stack</p><ul class="p-list"><li class="p-row">Swift<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">SwiftUI<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">UIKit<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Combine<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Swift Concurrency<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Core Data<span class="p-chev" aria-hidden="true">›</span></li></ul></div></div></div></div>
+              </div>
+              <div class="x-pane" id="x-pane-1" role="tabpanel" aria-labelledby="x-tab-1" tabindex="0" hidden>
+<div class="x-split"><pre class="x-pre"><code><span class="x-line" style="--n:0"><span class="x-ln" aria-hidden="true">1</span><span class="x-code"><span class="x-kw">struct</span> <span class="x-type">AppleFrameworks</span> {</span></span><span class="x-line" style="--n:1"><span class="x-ln" aria-hidden="true">2</span><span class="x-code">    <span class="x-com">// Atoms: Apple Watch app + 4 widgets</span></span></span><span class="x-line" style="--n:2"><span class="x-ln" aria-hidden="true">3</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">watch</span> = [<span class="x-str">"watchOS"</span>, <span class="x-str">"WidgetKit"</span>]</span></span><span class="x-line" style="--n:3"><span class="x-ln" aria-hidden="true">4</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">health</span> = <span class="x-str">"HealthKit"</span></span></span><span class="x-line" style="--n:4"><span class="x-ln" aria-hidden="true">5</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">media</span> = <span class="x-str">"AVFoundation"</span></span></span><span class="x-line" style="--n:5"><span class="x-ln" aria-hidden="true">6</span><span class="x-code">    <span class="x-com">// Relfor Labs: custom map navigation</span></span></span><span class="x-line" style="--n:6"><span class="x-ln" aria-hidden="true">7</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">location</span> = [<span class="x-str">"MapKit"</span>, <span class="x-str">"Core Location"</span>]</span></span><span class="x-line" style="--n:7"><span class="x-ln" aria-hidden="true">8</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">system</span> = [<span class="x-str">"APNs"</span>, <span class="x-str">"GCD"</span>]</span></span><span class="x-line" style="--n:8"><span class="x-ln" aria-hidden="true">9</span><span class="x-code">}</span></span></code></pre><div class="x-canvas" aria-hidden="true"><p class="x-canvas-head"><span class="x-canvas-dot"></span>Preview</p><div class="p-phone"><div class="p-screen"><div class="p-status"><span>9:41</span><span class="p-island"></span><span class="p-bat"></span></div><p class="p-title">Apple frameworks</p><ul class="p-list"><li class="p-row">watchOS<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">WidgetKit<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">HealthKit<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">AVFoundation<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">MapKit<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Core Location<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">APNs<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">GCD<span class="p-chev" aria-hidden="true">›</span></li></ul></div></div></div></div>
+              </div>
+              <div class="x-pane" id="x-pane-2" role="tabpanel" aria-labelledby="x-tab-2" tabindex="0" hidden>
+<div class="x-split"><pre class="x-pre"><code><span class="x-line" style="--n:0"><span class="x-ln" aria-hidden="true">1</span><span class="x-code"><span class="x-kw">struct</span> <span class="x-type">Architecture</span> {</span></span><span class="x-line" style="--n:1"><span class="x-ln" aria-hidden="true">2</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">patterns</span> = [<span class="x-str">"MVVM"</span>, <span class="x-str">"MVC"</span>, <span class="x-str">"MVP"</span>]</span></span><span class="x-line" style="--n:2"><span class="x-ln" aria-hidden="true">3</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">principles</span> = [<span class="x-str">"Clean Architecture"</span>,</span></span><span class="x-line" style="--n:3"><span class="x-ln" aria-hidden="true">4</span><span class="x-code">                      <span class="x-str">"Modular Design"</span>]</span></span><span class="x-line" style="--n:4"><span class="x-ln" aria-hidden="true">5</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">reuse</span> = <span class="x-str">"Reusable Components"</span></span></span><span class="x-line" style="--n:5"><span class="x-ln" aria-hidden="true">6</span><span class="x-code">}</span></span></code></pre><div class="x-canvas" aria-hidden="true"><p class="x-canvas-head"><span class="x-canvas-dot"></span>Preview</p><div class="p-phone"><div class="p-screen"><div class="p-status"><span>9:41</span><span class="p-island"></span><span class="p-bat"></span></div><p class="p-title">Architecture</p><ul class="p-list"><li class="p-row">MVVM<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">MVC<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">MVP<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Clean Architecture<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Modular Design<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Reusable Components<span class="p-chev" aria-hidden="true">›</span></li></ul></div></div></div></div>
+              </div>
+              <div class="x-pane" id="x-pane-3" role="tabpanel" aria-labelledby="x-tab-3" tabindex="0" hidden>
+<div class="x-split"><pre class="x-pre"><code><span class="x-line" style="--n:0"><span class="x-ln" aria-hidden="true">1</span><span class="x-code"><span class="x-kw">struct</span> <span class="x-type">QualityAndDelivery</span> {</span></span><span class="x-line" style="--n:1"><span class="x-ln" aria-hidden="true">2</span><span class="x-code">    <span class="x-com">// Relfor Labs: introduced Appium, trained QA</span></span></span><span class="x-line" style="--n:2"><span class="x-ln" aria-hidden="true">3</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">testing</span> = [<span class="x-str">"XCTest"</span>, <span class="x-str">"Appium"</span>]</span></span><span class="x-line" style="--n:3"><span class="x-ln" aria-hidden="true">4</span><span class="x-code">    <span class="x-com">// Expedia: fixed leaks and retain cycles</span></span></span><span class="x-line" style="--n:4"><span class="x-ln" aria-hidden="true">5</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">profiling</span> = [<span class="x-str">"Instruments"</span>,</span></span><span class="x-line" style="--n:5"><span class="x-ln" aria-hidden="true">6</span><span class="x-code">                     <span class="x-str">"Memory Management"</span>]</span></span><span class="x-line" style="--n:6"><span class="x-ln" aria-hidden="true">7</span><span class="x-code">    <span class="x-com">// Ayrin Digital: automated App Store releases</span></span></span><span class="x-line" style="--n:7"><span class="x-ln" aria-hidden="true">8</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">ciCd</span> = <span class="x-str">"Xcode Cloud"</span></span></span><span class="x-line" style="--n:8"><span class="x-ln" aria-hidden="true">9</span><span class="x-code">}</span></span></code></pre><div class="x-canvas" aria-hidden="true"><p class="x-canvas-head"><span class="x-canvas-dot"></span>Preview</p><div class="p-phone"><div class="p-screen"><div class="p-status"><span>9:41</span><span class="p-island"></span><span class="p-bat"></span></div><p class="p-title">Quality &amp; delivery</p><ul class="p-list"><li class="p-row">XCTest<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Appium<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Instruments<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Memory Management<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Xcode Cloud<span class="p-chev" aria-hidden="true">›</span></li></ul></div></div></div></div>
+              </div>
+              <div class="x-pane" id="x-pane-4" role="tabpanel" aria-labelledby="x-tab-4" tabindex="0" hidden>
+<div class="x-split"><pre class="x-pre"><code><span class="x-line" style="--n:0"><span class="x-ln" aria-hidden="true">1</span><span class="x-code"><span class="x-kw">struct</span> <span class="x-type">Tooling</span> {</span></span><span class="x-line" style="--n:1"><span class="x-ln" aria-hidden="true">2</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">networking</span> = <span class="x-str">"REST APIs"</span></span></span><span class="x-line" style="--n:2"><span class="x-ln" aria-hidden="true">3</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">firebase</span> = [<span class="x-str">"Crashlytics"</span>, <span class="x-str">"Analytics"</span>]</span></span><span class="x-line" style="--n:3"><span class="x-ln" aria-hidden="true">4</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">dependencies</span> = <span class="x-str">"CocoaPods"</span></span></span><span class="x-line" style="--n:4"><span class="x-ln" aria-hidden="true">5</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">everyday</span> = [<span class="x-str">"Xcode"</span>, <span class="x-str">"Git"</span>, <span class="x-str">"Jira"</span>,</span></span><span class="x-line" style="--n:5"><span class="x-ln" aria-hidden="true">6</span><span class="x-code">                    <span class="x-str">"VS Code"</span>]</span></span><span class="x-line" style="--n:6"><span class="x-ln" aria-hidden="true">7</span><span class="x-code">}</span></span></code></pre><div class="x-canvas" aria-hidden="true"><p class="x-canvas-head"><span class="x-canvas-dot"></span>Preview</p><div class="p-phone"><div class="p-screen"><div class="p-status"><span>9:41</span><span class="p-island"></span><span class="p-bat"></span></div><p class="p-title">APIs &amp; tools</p><ul class="p-list"><li class="p-row">REST APIs<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Crashlytics<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Analytics<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">CocoaPods<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Xcode<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Git<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Jira<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">VS Code<span class="p-chev" aria-hidden="true">›</span></li></ul></div></div></div></div>
+              </div>
+              <div class="x-pane" id="x-pane-5" role="tabpanel" aria-labelledby="x-tab-5" tabindex="0" hidden>
+<div class="x-split"><pre class="x-pre"><code><span class="x-line" style="--n:0"><span class="x-ln" aria-hidden="true">1</span><span class="x-code"><span class="x-doc">/// Claude Certified Architect – Foundations</span></span></span><span class="x-line" style="--n:1"><span class="x-ln" aria-hidden="true">2</span><span class="x-code"><span class="x-kw">struct</span> <span class="x-type">AIEngineering</span> {</span></span><span class="x-line" style="--n:2"><span class="x-ln" aria-hidden="true">3</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">tools</span> = [<span class="x-str">"Claude Code"</span>, <span class="x-str">"MCP"</span>]</span></span><span class="x-line" style="--n:3"><span class="x-ln" aria-hidden="true">4</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">patterns</span> = [<span class="x-str">"Agentic Workflows"</span>,</span></span><span class="x-line" style="--n:4"><span class="x-ln" aria-hidden="true">5</span><span class="x-code">                    <span class="x-str">"LLM Integration"</span>]</span></span><span class="x-line" style="--n:5"><span class="x-ln" aria-hidden="true">6</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">practice</span> = <span class="x-str">"AI-assisted development"</span></span></span><span class="x-line" style="--n:6"><span class="x-ln" aria-hidden="true">7</span><span class="x-code">}</span></span></code></pre><div class="x-canvas" aria-hidden="true"><p class="x-canvas-head"><span class="x-canvas-dot"></span>Preview</p><div class="p-phone"><div class="p-screen"><div class="p-status"><span>9:41</span><span class="p-island"></span><span class="p-bat"></span></div><p class="p-title">AI engineering</p><ul class="p-list"><li class="p-row">Claude Code<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">MCP<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Agentic Workflows<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">LLM Integration<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">AI-assisted development<span class="p-chev" aria-hidden="true">›</span></li></ul></div></div></div></div>
+              </div>
+              <div class="x-pane" id="x-pane-6" role="tabpanel" aria-labelledby="x-tab-6" tabindex="0" hidden>
+<div class="x-split"><pre class="x-pre"><code><span class="x-line" style="--n:0"><span class="x-ln" aria-hidden="true">1</span><span class="x-code"><span class="x-kw">struct</span> <span class="x-type">Leadership</span> {</span></span><span class="x-line" style="--n:1"><span class="x-ln" aria-hidden="true">2</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">team</span> = [<span class="x-str">"Mentoring"</span>, <span class="x-str">"Code Reviews"</span>]</span></span><span class="x-line" style="--n:2"><span class="x-ln" aria-hidden="true">3</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">clients</span> = [<span class="x-str">"Client Scoping"</span>, <span class="x-str">"RFP Analysis"</span>]</span></span><span class="x-line" style="--n:3"><span class="x-ln" aria-hidden="true">4</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">planning</span> = [<span class="x-str">"Estimation"</span>,</span></span><span class="x-line" style="--n:4"><span class="x-ln" aria-hidden="true">5</span><span class="x-code">                    <span class="x-str">"Technical Proposals"</span>]</span></span><span class="x-line" style="--n:5"><span class="x-ln" aria-hidden="true">6</span><span class="x-code">    <span class="x-kw">let</span> <span class="x-prop">process</span> = <span class="x-str">"Agile"</span></span></span><span class="x-line" style="--n:6"><span class="x-ln" aria-hidden="true">7</span><span class="x-code">}</span></span></code></pre><div class="x-canvas" aria-hidden="true"><p class="x-canvas-head"><span class="x-canvas-dot"></span>Preview</p><div class="p-phone"><div class="p-screen"><div class="p-status"><span>9:41</span><span class="p-island"></span><span class="p-bat"></span></div><p class="p-title">Leadership</p><ul class="p-list"><li class="p-row">Team Leadership<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Mentoring<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Code Reviews<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Client Scoping<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">RFP Analysis<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Estimation<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Technical Proposals<span class="p-chev" aria-hidden="true">›</span></li><li class="p-row">Agile<span class="p-chev" aria-hidden="true">›</span></li></ul></div></div></div></div>
+              </div>
             </div>
-            <div class="spec-row" style="--accent: 103, 232, 249;">
-              <dt class="spec-label">
-                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/></svg></span>
-                Architecture
-              </dt>
-              <dd class="flex flex-wrap gap-2">
-                <span class="spec-chip">Clean Architecture</span>
-                <span class="spec-chip">MVVM</span>
-                <span class="spec-chip">MVC</span>
-                <span class="spec-chip">MVP</span>
-                <span class="spec-chip">Modular Design</span>
-                <span class="spec-chip">Reusable Components</span>
-              </dd>
-            </div>
-            <div class="spec-row" style="--accent: 52, 211, 153;">
-              <dt class="spec-label">
-                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L20 6V12C20 16.5 16.6 20.3 12 21C7.4 20.3 4 16.5 4 12V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12L11 14.5L15.5 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                Quality &amp; delivery
-              </dt>
-              <dd class="flex flex-wrap gap-2">
-                <span class="spec-chip">XCTest</span>
-                <span class="spec-chip">Appium</span>
-                <span class="spec-chip">Instruments</span>
-                <span class="spec-chip">Memory Management</span>
-                <span class="spec-chip">CI/CD</span>
-                <span class="spec-chip">Xcode Cloud</span>
-              </dd>
-            </div>
-            <div class="spec-row" style="--accent: 251, 191, 36;">
-              <dt class="spec-label">
-                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5L17.5 3.5L20.5 6.5L17.5 9.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8L5 19L3 21L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4L10 10M4 4V8M4 4H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                APIs &amp; tools
-              </dt>
-              <dd class="flex flex-wrap gap-2">
-                <span class="spec-chip">REST APIs</span>
-                <span class="spec-chip">Firebase</span>
-                <span class="spec-chip">Crashlytics</span>
-                <span class="spec-chip">CocoaPods</span>
-                <span class="spec-chip">Xcode</span>
-                <span class="spec-chip">Git</span>
-                <span class="spec-chip">Jira</span>
-                <span class="spec-chip">VS Code</span>
-              </dd>
-            </div>
-            <div class="spec-row" style="--accent: 167, 139, 250;">
-              <dt class="spec-label">
-                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18.5 15.5L19.3 17.7L21.5 18.5L19.3 19.3L18.5 21.5L17.7 19.3L15.5 18.5L17.7 17.7L18.5 15.5Z" fill="currentColor"/></svg></span>
-                AI engineering
-              </dt>
-              <dd class="flex flex-wrap gap-2">
-                <span class="spec-chip">Claude Code</span>
-                <span class="spec-chip">Agentic Workflows</span>
-                <span class="spec-chip">MCP</span>
-                <span class="spec-chip">LLM Integration</span>
-                <span class="spec-chip">AI-assisted Development</span>
-              </dd>
-            </div>
-            <div class="spec-row" style="--accent: 244, 114, 182;">
-              <dt class="spec-label">
-                <span class="spec-icon"><svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 20C2.5 16.4 5.4 14 9 14C12.6 14 15.5 16.4 15.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 4.5C17.7 5 19 6.6 19 8.5C19 10.4 17.7 12 16 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 14.5C20.1 15.3 21.5 17.3 21.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-                Leadership
-              </dt>
-              <dd class="flex flex-wrap gap-2">
-                <span class="spec-chip">Team Leadership</span>
-                <span class="spec-chip">Mentoring</span>
-                <span class="spec-chip">Code Reviews</span>
-                <span class="spec-chip">Client Scoping</span>
-                <span class="spec-chip">RFP Analysis</span>
-                <span class="spec-chip">Estimation</span>
-                <span class="spec-chip">Technical Proposals</span>
-                <span class="spec-chip">Agile</span>
-              </dd>
-            </div>
-        </dl>
+          </div>
+
+          <div class="x-status">
+            <span class="inline-flex items-center gap-2 text-emerald-300">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 12.5L11 15.5L16 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Build Succeeded
+            </span>
+            <span class="text-zinc-500">7 files · 46 skills</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2352,6 +2478,44 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     trackedSections.forEach((section) => sectionObserver.observe(section));
+
+    // Skills editor: switch files like Xcode's navigator
+    (() => {
+      const tabs = [...document.querySelectorAll('.x-file')];
+      if (!tabs.length) return;
+      const current = document.getElementById('x-current');
+      const crumb = document.getElementById('x-crumb');
+      const select = (tab, focus) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          const pane = document.getElementById(t.getAttribute('aria-controls'));
+          pane.hidden = !on;
+          if (on) {
+            // restart the line-by-line reveal
+            pane.querySelectorAll('.x-line, .p-row').forEach((l) => { l.style.animation = 'none'; void l.offsetWidth; l.style.animation = ''; });
+          }
+        });
+        current.textContent = tab.querySelector('span').textContent;
+        crumb.textContent = tab.dataset.label;
+        if (focus) tab.focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab, false));
+        tab.addEventListener('keydown', (event) => {
+          const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+          if (event.key in keys) {
+            event.preventDefault();
+            select(tabs[(i + keys[event.key] + tabs.length) % tabs.length], true);
+          } else if (event.key === 'Home') {
+            event.preventDefault(); select(tabs[0], true);
+          } else if (event.key === 'End') {
+            event.preventDefault(); select(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
