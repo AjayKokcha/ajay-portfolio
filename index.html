@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS (config must load after the CDN script) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -333,78 +334,6 @@
       border-radius: 9999px;
       background: rgba(103, 232, 249, 0.75);
       box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
-    }
-
-    /* About */
-    .about-principles {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: linear-gradient(160deg, rgba(24, 24, 27, 0.9), rgba(9, 9, 11, 0.95));
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-    }
-
-    .principle {
-      display: flex;
-      gap: 1rem;
-      border-radius: 1.25rem;
-      padding: 1.1rem 1rem;
-      transition: background-color 250ms ease;
-    }
-
-    @media (min-width: 640px) {
-      .principle { padding: 1.1rem 1.5rem; }
-    }
-
-    .principle + .principle {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .principle:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .principle-icon {
-      display: flex;
-      height: 2.5rem;
-      width: 2.5rem;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: center;
-      border-radius: 0.85rem;
-      border: 1px solid rgba(var(--accent), 0.35);
-      background: rgba(var(--accent), 0.10);
-      color: rgb(var(--accent));
-    }
-
-    .industry-chip {
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 0.45rem 1rem;
-      font-size: 0.875rem;
-      color: rgb(212, 212, 216);
-    }
-
-    .now-panel {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.10), transparent 40%),
-        radial-gradient(circle at 100% 100%, rgba(167, 139, 250, 0.08), transparent 40%),
-        rgba(9, 9, 11, 0.9);
-    }
-
-    .now-dot {
-      height: 0.55rem;
-      width: 0.55rem;
-      border-radius: 9999px;
-      background: #34d399;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15), 0 0 14px rgba(52, 211, 153, 0.6);
-    }
-
-    @media (min-width: 768px) {
-      .now-item { padding: 0 2rem; }
-      .now-item:first-child { padding-left: 0; }
-      .now-item:last-child { padding-right: 0; }
-      .now-item + .now-item { border-left: 1px solid rgba(255, 255, 255, 0.06); }
     }
 
     /* Raleway defaults to old-style figures; use lining numbers for stats */
@@ -1653,6 +1582,351 @@
     @media (prefers-reduced-motion: reduce) {
       .bp.is-flying .bp-plane { animation: none; }
     }
+
+    /* About: quest log */
+    .pixel { font-family: "Press Start 2P", ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .quest {
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(160deg, rgba(24, 24, 27, 0.8), rgba(9, 9, 11, 0.9));
+      padding: 1.25rem 1.25rem 0.5rem;
+    }
+
+    .quest-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .quest-dot {
+      height: 0.55rem;
+      width: 0.55rem;
+      border-radius: 9999px;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15), 0 0 12px rgba(52, 211, 153, 0.7);
+    }
+
+    .quest-item {
+      display: grid;
+      gap: 0.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.85rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .quest { padding: 1.25rem 1.5rem 1.5rem; }
+      .quest-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+      .quest-item { align-content: start; border-top: 0; padding: 0.4rem 1.5rem 0 0; }
+      .quest-item + .quest-item { border-left: 1px solid rgba(255, 255, 255, 0.06); padding-left: 1.5rem; }
+    }
+
+    .quest-item dd { font-size: 0.95rem; line-height: 1.6; color: rgb(212, 212, 216); }
+
+    .quest-tag {
+      display: inline-block;
+      border-radius: 9999px;
+      border: 1px solid rgba(var(--q), 0.35);
+      background: rgba(var(--q), 0.10);
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      color: rgb(var(--q));
+    }
+
+    /* About: desk scene */
+    .desk {
+      position: relative;
+      padding: 2rem 0 2.75rem;
+    }
+
+    .desk-lamp {
+      position: absolute;
+      left: 50%;
+      top: -3rem;
+      height: 26rem;
+      width: 34rem;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse 50% 45% at 50% 40%, rgba(255, 214, 153, 0.14), rgba(103, 232, 249, 0.05) 55%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .mbp {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      width: min(84%, 32rem);
+    }
+
+    .mbp-lid {
+      position: relative;
+      border-radius: 1.1rem 1.1rem 0.4rem 0.4rem;
+      background: #0b0b0d;
+      padding: 0.7rem 0.7rem 0.9rem;
+      box-shadow: 0 0 0 1.5px #3a3b40, 0 0 0 3px #17181b, 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 90px rgba(34, 211, 238, 0.12);
+    }
+
+    .mbp-notch {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      z-index: 2;
+      height: 0.65rem;
+      width: 4.5rem;
+      transform: translateX(-50%);
+      border-radius: 0 0 0.45rem 0.45rem;
+      background: #0b0b0d;
+    }
+
+    .mbp-screen {
+      overflow: hidden;
+      border-radius: 0.45rem;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(239, 68, 68, 0.28), transparent 55%),
+        radial-gradient(ellipse at 10% -10%, rgba(34, 211, 238, 0.22), transparent 50%),
+        linear-gradient(180deg, #120d1c, #07060b);
+    }
+
+    .mbp-base {
+      position: relative;
+      height: 0.95rem;
+      margin: 0 -7%;
+      border-radius: 0 0 1.2rem 1.2rem;
+      background: linear-gradient(180deg, #d4d4d8, #8e8e95 55%, #5a5a60);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .mbp-base span {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      height: 0.35rem;
+      width: 18%;
+      transform: translateX(-50%);
+      border-radius: 0 0 0.5rem 0.5rem;
+      background: #6b6b72;
+    }
+
+    .desk-top {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: 2.75rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22) 20%, rgba(255, 255, 255, 0.22) 80%, transparent);
+      box-shadow: 0 18px 40px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .desk-mug {
+      position: absolute;
+      left: 0;
+      bottom: 2.75rem;
+      z-index: 2;
+      width: 3.4rem;
+    }
+
+    .desk-mug svg { display: block; width: 100%; height: auto; }
+
+    .steam { position: absolute; left: 20%; top: -1.6rem; display: flex; gap: 0.35rem; }
+
+    .steam i {
+      display: block;
+      height: 1.4rem;
+      width: 0.18rem;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.35));
+      animation: steam 2.8s ease-in-out infinite;
+    }
+
+    .steam i:nth-child(2) { animation-delay: 0.5s; }
+    .steam i:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes steam {
+      0% { transform: translateY(6px) scaleY(0.6); opacity: 0; }
+      40% { opacity: 0.8; }
+      100% { transform: translateY(-10px) scaleY(1.1); opacity: 0; }
+    }
+
+    .desk-pad {
+      position: absolute;
+      right: -0.5rem;
+      bottom: 1.4rem;
+      z-index: 2;
+      width: 7rem;
+      transform: rotate(-10deg);
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
+    }
+
+    @media (max-width: 639px) {
+      .mbp { width: 100%; }
+      .desk-mug { display: none; }
+      .desk-pad { width: 4.5rem; right: -0.25rem; bottom: 1.6rem; }
+    }
+
+    /* About: player-select screen */
+    .ps {
+      padding: 0.85rem 0.9rem 0.9rem;
+      color: #f4f4f5;
+    }
+
+    @media (min-width: 640px) {
+      .ps { padding: 1rem 1.15rem 1.1rem; }
+    }
+
+    .ps-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ps-p1 { border-radius: 0.25rem; background: #ef4444; padding: 0.25rem 0.35rem; font-size: 0.55rem; color: #fff; }
+    .ps-title { font-size: 0.6rem; color: #fde68a; text-shadow: 0 0 10px rgba(253, 230, 138, 0.5); }
+    .ps-timer { font-size: 0.75rem; color: #fff; }
+
+    .ps-hero {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 0.85rem;
+    }
+
+    .ps-portrait {
+      display: flex;
+      height: 4.25rem;
+      width: 4.25rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.4rem;
+      background: radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.35), transparent 70%), #0b0c12;
+      box-shadow: 0 0 0 2px #fde68a, 0 0 18px rgba(253, 230, 138, 0.45);
+      animation: psSelect 1.6s ease-in-out infinite;
+      font-size: 0.9rem;
+      color: #a5f3fc;
+    }
+
+    @keyframes psSelect {
+      50% { box-shadow: 0 0 0 2px #fbbf24, 0 0 26px rgba(251, 191, 36, 0.7); }
+    }
+
+    .ps-name { font-size: 0.85rem; color: #fff; }
+    .ps-class { margin-top: 0.35rem; font-size: 0.75rem; color: rgb(161, 161, 170); }
+
+    .ps-bars { display: grid; gap: 0.35rem; margin-top: 0.55rem; }
+
+    .ps-bar {
+      display: grid;
+      grid-template-columns: 2.6rem 1fr;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ps-bar b { font-size: 0.45rem; font-weight: 400; color: rgb(161, 161, 170); }
+
+    .ps-bar i {
+      position: relative;
+      display: block;
+      height: 0.5rem;
+      overflow: hidden;
+      border-radius: 0.15rem;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .ps-bar i::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--w);
+      background: linear-gradient(90deg, var(--c1), var(--c2));
+    }
+
+    .ps-label {
+      margin: 0.95rem 0 0.45rem;
+      font-size: 0.5rem;
+      color: #fca5a5;
+    }
+
+    .ps-moves { display: grid; gap: 0.3rem; list-style: none; padding: 0; }
+
+    .mv {
+      display: grid;
+      grid-template-columns: 5.2rem 1fr;
+      align-items: center;
+      gap: 0.55rem;
+      border-radius: 0.35rem;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.35rem 0.5rem;
+    }
+
+    .mv-keys { display: inline-flex; align-items: center; gap: 0.12rem; font-size: 0.7rem; color: #fde68a; }
+    .mv-keys i { font-style: normal; }
+    .mv-keys b { margin: 0 0.15rem; font-weight: 400; color: rgb(113, 113, 122); }
+
+    .mv-keys em {
+      display: inline-flex;
+      height: 1.05rem;
+      width: 1.05rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: #ef4444;
+      font-style: normal;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mv:nth-child(2) .mv-keys em { background: #f59e0b; }
+    .mv:nth-child(3) .mv-keys em { background: #3b82f6; }
+    .mv:nth-child(4) .mv-keys em { background: #22c55e; }
+
+    .mv-text { display: flex; min-width: 0; flex-direction: column; }
+    .mv-name { font-size: 0.78rem; font-weight: 600; color: #fff; }
+    .mv-desc { font-size: 0.68rem; color: rgb(161, 161, 170); }
+
+    .ps-stages { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; padding: 0; }
+
+    .ps-stages li {
+      border-radius: 0.25rem;
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      background: rgba(253, 230, 138, 0.06);
+      padding: 0.15rem 0.4rem;
+      font-size: 0.62rem;
+      color: #fef3c7;
+    }
+
+    .ps-start {
+      display: block;
+      width: fit-content;
+      margin: 0.9rem auto 0;
+      font-size: 0.55rem;
+      color: #fff;
+      animation: psBlink 1.2s steps(1) infinite;
+    }
+
+    .ps-start:hover { color: #fde68a; }
+    .ps-start:focus-visible { outline: 2px solid #67e8f9; outline-offset: 4px; animation: none; }
+
+    @keyframes psBlink { 50% { opacity: 0.25; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .steam i, .ps-portrait, .ps-start { animation: none; }
+    }
+
+    .ps-grid { display: grid; }
+
+    @media (min-width: 1024px) {
+      .mbp { width: min(100%, 37rem); }
+      .ps-grid { grid-template-columns: 0.9fr 1.1fr; gap: 1rem; align-items: start; }
+      .ps-right .ps-label { margin-top: 0.85rem; }
+      .ps-left .ps-label { margin-top: 1.1rem; }
+      .desk-mug { left: -3.25rem; bottom: 1.4rem; }
+      .desk-pad { right: -1.75rem; bottom: 1rem; }
+    }
   </style>
 </head>
 
@@ -1853,15 +2127,19 @@
           About Me
         </h2>
 
-        <div class="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
           <!-- Story -->
           <div>
-            <p class="about-lead font-display text-2xl font-semibold leading-snug text-white md:text-[1.85rem] md:leading-[1.35]">
+            <p class="about-lead font-display text-2xl font-semibold leading-snug text-white md:text-[1.75rem] md:leading-[1.35]">
               What I enjoy most about building iOS apps is the whole journey: sitting with a client to work out what they really need, shaping the architecture, and watching the app go live on the App Store.
             </p>
 
-            <p class="mt-7 max-w-[62ch] text-lg leading-8 text-zinc-400">
+            <p class="mt-6 text-lg leading-8 text-zinc-400">
               Along the way I've worked at product companies like Expedia and Atomic Dev and at client studios like Mutual Mobile, shipping apps for travel, banking, fitness, energy, and more. Today I lead iOS at Ayrin Digital, where I also mentor engineers and bring Claude into our everyday workflow.
+            </p>
+
+            <p class="mt-5 text-lg leading-8 text-zinc-400">
+              Off the clock, you'll find me at my desk with a controller in hand and a fighting game on screen.
             </p>
 
             <p class="mt-6 inline-flex items-center gap-2 text-sm text-zinc-500">
@@ -1869,82 +2147,115 @@
               Based in Hyderabad, India
             </p>
 
-            <div class="mt-10">
-              <p class="mb-4 text-sm font-medium text-zinc-400">Industries I've shipped for</p>
-              <ul class="flex flex-wrap gap-2.5">
-                <li class="industry-chip">Travel</li>
-                <li class="industry-chip">Fintech</li>
-                <li class="industry-chip">Health &amp; Fitness</li>
-                <li class="industry-chip">Audio &amp; Media</li>
-                <li class="industry-chip">Energy</li>
-                <li class="industry-chip">Mobility &amp; Logistics</li>
-                <li class="industry-chip">Government</li>
-              </ul>
-            </div>
           </div>
 
-          <!-- How I work -->
-          <div class="about-principles rounded-3xl p-2">
-            <h3 class="px-4 pb-2 pt-6 text-xl font-semibold text-white sm:px-6">How I work</h3>
-            <ul>
-              <li class="principle">
-                <span class="principle-icon" style="--accent: 103, 232, 249;">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 12.5L11 15.5L16.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <p class="font-semibold text-white">Own it end to end</p>
-                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">From the RFP and estimates to architecture, code reviews, and the release build.</p>
+          <!-- Desk scene -->
+          <div class="desk" aria-label="My desk: a MacBook showing a player select screen, a mug and a game controller">
+            <div class="desk-lamp" aria-hidden="true"></div>
+
+            <div class="mbp">
+              <div class="mbp-lid">
+                <span class="mbp-notch" aria-hidden="true"></span>
+                <div class="mbp-screen">
+                  <div class="ps">
+                    <div class="ps-top">
+                      <span class="ps-p1 pixel">P1</span>
+                      <span class="ps-title pixel">Player select</span>
+                      <span class="ps-timer pixel" aria-hidden="true">99</span>
+                    </div>
+
+                    <div class="ps-grid">
+                      <div class="ps-left">
+                    <div class="ps-hero">
+                      <div class="ps-portrait" aria-hidden="true"><span class="pixel">AK</span></div>
+                      <div class="min-w-0 flex-1">
+                        <p class="ps-name pixel">Ajay</p>
+                        <p class="ps-class">Lead Engineer · iOS</p>
+                        <div class="ps-bars">
+                          <span class="ps-bar"><b class="pixel">HP</b><i style="--w:100%;--c1:#34d399;--c2:#a3e635"></i></span>
+                          <span class="ps-bar"><b class="pixel">FOCUS</b><i style="--w:88%;--c1:#67e8f9;--c2:#a78bfa"></i></span>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="ps-label pixel">Stages cleared</p>
+                    <ul class="ps-stages"><li>Travel</li><li>Fintech</li><li>Health &amp; Fitness</li><li>Audio &amp; Media</li><li>Energy</li><li>Mobility &amp; Logistics</li><li>Government</li></ul>
+                      </div>
+                      <div class="ps-right">
+                    <p class="ps-label pixel">Special moves</p>
+                    <ul class="ps-moves">
+                      <li class="mv">
+                        <span class="mv-keys" aria-hidden="true"><i>↓</i><i>↘</i><i>→</i><b>+</b><em>A</em></span>
+                        <span class="mv-text"><span class="mv-name">End-to-end delivery</span><span class="mv-desc">From the RFP to the App Store release</span></span>
+                      </li>
+                      <li class="mv">
+                        <span class="mv-keys" aria-hidden="true"><i>→</i><i>↓</i><i>↘</i><b>+</b><em>B</em></span>
+                        <span class="mv-text"><span class="mv-name">Performance combo</span><span class="mv-desc">Instruments, leaks, and retain cycles</span></span>
+                      </li>
+                      <li class="mv">
+                        <span class="mv-keys" aria-hidden="true"><i>←</i><i>→</i><b>+</b><em>X</em></span>
+                        <span class="mv-text"><span class="mv-name">Team boost</span><span class="mv-desc">Code reviews, mentoring, Xcode Cloud CI/CD</span></span>
+                      </li>
+                      <li class="mv">
+                        <span class="mv-keys" aria-hidden="true"><i>↓</i><i>↓</i><b>+</b><em>Y</em></span>
+                        <span class="mv-text"><span class="mv-name">AI assist</span><span class="mv-desc">Claude Code, with reviews keeping quality high</span></span>
+                      </li>
+                    </ul>
+                      </div>
+                    </div>
+
+                    <a href="#projects" class="ps-start pixel">Press start</a>
+                  </div>
                 </div>
-              </li>
-              <li class="principle">
-                <span class="principle-icon" style="--accent: 56, 189, 248;">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3L4 14H11L10 21L20 9H13L13 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <p class="font-semibold text-white">Make it fast, keep it clean</p>
-                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">Profiling with Instruments, fixing leaks and retain cycles, and an architecture that stays easy to change.</p>
-                </div>
-              </li>
-              <li class="principle">
-                <span class="principle-icon" style="--accent: 52, 211, 153;">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 20C2.5 16.4 5.4 14 9 14C12.6 14 15.5 16.4 15.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 8V14M15 11H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                </span>
-                <div>
-                  <p class="font-semibold text-white">Lift the team</p>
-                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">Code reviews, mentoring, and habits that outlast a project, like Appium test automation and Xcode Cloud CI/CD.</p>
-                </div>
-              </li>
-              <li class="principle">
-                <span class="principle-icon" style="--accent: 167, 139, 250;">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <p class="font-semibold text-white">Use AI with judgment</p>
-                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">Claude Code and agentic workflows speed up delivery, while reviews and tests keep the quality bar where it belongs.</p>
-                </div>
-              </li>
-            </ul>
+              </div>
+              <div class="mbp-base" aria-hidden="true"><span></span></div>
+            </div>
+
+            <div class="desk-top" aria-hidden="true"></div>
+            <div class="desk-mug" aria-hidden="true">
+                <span class="steam"><i></i><i></i><i></i></span>
+                <svg viewBox="0 0 70 70">
+                  <path d="M10 18H50V52C50 60 44 66 36 66H24C16 66 10 60 10 52V18Z" fill="#1d1f26" stroke="rgba(255,255,255,0.16)" />
+                  <path d="M50 26H56C61 26 64 30 64 35C64 40 61 44 56 44H50" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="5" />
+                  <ellipse cx="30" cy="18" rx="20" ry="4" fill="#3b2418" />
+                  <text x="30" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#67e8f9" font-family="ui-monospace, monospace">{ }</text>
+                </svg>
+              </div>
+            <svg class="desk-pad" viewBox="0 0 160 90" aria-hidden="true">
+                <defs>
+                  <linearGradient id="padBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3a3b43" />
+                    <stop offset="100%" stop-color="#16171b" />
+                  </linearGradient>
+                </defs>
+                <path d="M34 14C48 8 112 8 126 14C142 20 154 52 152 70C150 84 136 88 126 78L112 64H48L34 78C24 88 10 84 8 70C6 52 18 20 34 14Z" fill="url(#padBody)" stroke="rgba(255,255,255,0.14)" />
+                <rect x="34" y="34" width="8" height="24" rx="2" fill="#0b0c10" />
+                <rect x="26" y="42" width="24" height="8" rx="2" fill="#0b0c10" />
+                <circle cx="118" cy="34" r="5" fill="#67e8f9" opacity="0.9" />
+                <circle cx="130" cy="46" r="5" fill="#f472b6" opacity="0.9" />
+                <circle cx="106" cy="46" r="5" fill="#a78bfa" opacity="0.9" />
+                <circle cx="118" cy="58" r="5" fill="#34d399" opacity="0.9" />
+                <circle cx="62" cy="58" r="9" fill="#0b0c10" stroke="rgba(255,255,255,0.12)" />
+                <circle cx="98" cy="58" r="9" fill="#0b0c10" stroke="rgba(255,255,255,0.12)" />
+                <rect x="72" y="26" width="16" height="4" rx="2" fill="rgba(255,255,255,0.18)" />
+              </svg>
           </div>
         </div>
 
-        <!-- Right now -->
-        <div class="now-panel mt-16 rounded-3xl p-6 sm:p-8">
-          <h3 class="mb-6 inline-flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span class="now-dot" aria-hidden="true"></span>
-            Right now
-          </h3>
-          <dl class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-0">
-            <div class="now-item">
-              <dt class="text-sm font-medium text-cyan-200/80">Working on</dt>
-              <dd class="mt-2 leading-7 text-zinc-300">Leading iOS delivery for client apps at Ayrin Digital, from first scoping call to release.</dd>
+        <!-- Quest log (right now) -->
+        <div class="quest mt-16">
+          <p class="quest-head"><span class="quest-dot" aria-hidden="true"></span>Quest log</p>
+          <dl class="quest-list">
+            <div class="quest-item">
+              <dt><span class="quest-tag" style="--q: 103, 232, 249;">Main quest</span></dt>
+              <dd>Leading iOS delivery for client apps at Ayrin Digital, from first scoping call to release.</dd>
             </div>
-            <div class="now-item">
-              <dt class="text-sm font-medium text-cyan-200/80">Learning</dt>
-              <dd class="mt-2 leading-7 text-zinc-300">Full-stack development, so I can build the backend and web side of a product, not just the iOS app.</dd>
+            <div class="quest-item">
+              <dt><span class="quest-tag" style="--q: 52, 211, 153;">Training</span></dt>
+              <dd>Full-stack development, so I can build the backend and web side of a product, not just the iOS app.</dd>
             </div>
-            <div class="now-item">
-              <dt class="text-sm font-medium text-cyan-200/80">Exploring</dt>
-              <dd class="mt-2 leading-7 text-zinc-300">MCP and agentic workflows with Claude Code, and where they genuinely speed up mobile work.</dd>
+            <div class="quest-item">
+              <dt><span class="quest-tag" style="--q: 167, 139, 250;">Side quest</span></dt>
+              <dd>MCP and agentic workflows with Claude Code, and where they genuinely speed up mobile work.</dd>
             </div>
           </dl>
         </div>
