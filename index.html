@@ -729,6 +729,121 @@
     @media (prefers-reduced-motion: reduce) {
       .exp-entry.is-current .exp-node::after { animation: none; }
     }
+
+    /* Education path */
+    .edu-path {
+      position: relative;
+      display: grid;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 3rem;
+    }
+
+    .edu-step {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    /* vertical line on small screens */
+    .edu-step::before {
+      content: "";
+      position: absolute;
+      left: 0.42rem;
+      top: 1.2rem;
+      bottom: -3rem;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .edu-step.edu-next::before {
+      display: none;
+    }
+
+    .edu-node {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      height: 0.85rem;
+      width: 0.85rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background: #09090b;
+    }
+
+    .edu-next .edu-node {
+      border-color: #67e8f9;
+      background: #67e8f9;
+      box-shadow: 0 0 0 5px rgba(103, 232, 249, 0.15), 0 0 20px rgba(34, 211, 238, 0.6);
+    }
+
+    @media (min-width: 1024px) {
+      .edu-path {
+        grid-template-columns: 1fr 1fr 0.8fr;
+        gap: 3.5rem;
+      }
+
+      /* horizontal line across the top */
+      .edu-path::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0.42rem;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16) 70%, #67e8f9);
+      }
+
+      .edu-step {
+        padding-left: 0;
+        padding-top: 2.5rem;
+      }
+
+      .edu-step::before {
+        display: none;
+      }
+
+      .edu-node {
+        top: 0;
+      }
+    }
+
+    .edu-years {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: rgb(161, 161, 170);
+    }
+
+    .edu-next .edu-years {
+      background: linear-gradient(90deg, #ffffff, #67e8f9 60%, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .edu-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      color: #a5f3fc;
+      text-decoration: underline;
+      text-decoration-color: rgba(103, 232, 249, 0.35);
+      text-underline-offset: 4px;
+      transition: color 200ms ease, text-decoration-color 200ms ease;
+    }
+
+    .edu-link:hover {
+      color: #fff;
+      text-decoration-color: #67e8f9;
+    }
+
+    .edu-link:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 
@@ -1718,73 +1833,41 @@
     </section>
 
     <!-- EDUCATION SECTION -->
-    <section id="education" class="bg-zinc-950 px-6 py-24">
-      <div class="mx-auto max-w-6xl">
-        <div class="mb-14 text-center">
-          <h2 class="text-4xl font-bold md:text-5xl">
-            Education
-          </h2>
-        </div>
+    <section id="education" class="relative overflow-hidden bg-zinc-950 px-6 py-24 md:py-28">
+      <div class="relative mx-auto max-w-6xl">
+        <h2 class="mb-16 text-center text-4xl font-bold md:text-5xl">
+          Education
+        </h2>
 
-        <div class="mx-auto max-w-5xl">
-          <div class="space-y-5 border-l border-zinc-800 pl-6 md:pl-8">
-            <article class="group relative rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-zinc-600 hover:bg-zinc-900/90">
-              <span class="absolute -left-[2.15rem] top-8 h-4 w-4 rounded-full border border-zinc-500 bg-black transition duration-300 group-hover:border-white">
-                <span class="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-500 transition duration-300 group-hover:bg-white"></span>
-              </span>
+        <ol class="edu-path">
+          <li class="edu-step">
+            <span class="edu-node" aria-hidden="true"></span>
+            <p class="edu-years font-display">2012 – 16</p>
+            <p class="mt-1 text-sm text-zinc-500">Jul 2012 – May 2016</p>
+            <h3 class="mt-5 font-display text-2xl font-bold leading-snug text-white md:text-[1.7rem]">Bachelor of Technology in Computer Science</h3>
+            <p class="mt-3 text-zinc-300">Arya Institute of Engineering and Technology</p>
+            <p class="mt-1 text-sm text-zinc-500">Rajasthan Technical University (RTU)</p>
+            <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Jaipur, India</p>
+          </li>
 
-              <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <h3 class="text-xl font-semibold tracking-tight text-white md:text-2xl">
-                    Post Graduate Diploma in Mobile Computing (PGDMC)
-                  </h3>
+          <li class="edu-step">
+            <span class="edu-node" aria-hidden="true"></span>
+            <p class="edu-years font-display">2016 – 17</p>
+            <p class="mt-1 text-sm text-zinc-500">Aug 2016 – Feb 2017</p>
+            <h3 class="mt-5 font-display text-2xl font-bold leading-snug text-white md:text-[1.7rem]">Post Graduate Diploma in Mobile Computing</h3>
+            <p class="mt-3 text-zinc-300">Sunbeam Institute of Information Technology</p>
+            <p class="mt-1 text-sm text-zinc-500">CDAC (PG-DMC)</p>
+            <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Pune, India</p>
+          </li>
 
-                  <p class="mt-2 text-zinc-400">
-                    Sunbeam Institute of Information Technology, CDAC
-                  </p>
-                </div>
-
-                <div class="text-left lg:min-w-48 lg:text-right">
-                  <p class="text-sm font-semibold uppercase tracking-widest text-zinc-400">
-                    08/2016 – 02/2017
-                  </p>
-
-                  <p class="mt-2 text-sm font-medium uppercase tracking-widest text-zinc-500">
-                    Pune, India
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <article class="group relative rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-zinc-600 hover:bg-zinc-900/90">
-              <span class="absolute -left-[2.15rem] top-8 h-4 w-4 rounded-full border border-zinc-500 bg-black transition duration-300 group-hover:border-white">
-                <span class="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-500 transition duration-300 group-hover:bg-white"></span>
-              </span>
-
-              <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <h3 class="text-xl font-semibold tracking-tight text-white md:text-2xl">
-                    Bachelor of Technology (B.Tech) – Computer Science
-                  </h3>
-
-                  <p class="mt-2 text-zinc-400">
-                    Arya Institute of Engineering and Technology, RTU
-                  </p>
-                </div>
-
-                <div class="text-left lg:min-w-48 lg:text-right">
-                  <p class="text-sm font-semibold uppercase tracking-widest text-zinc-400">
-                    07/2012 – 05/2016
-                  </p>
-
-                  <p class="mt-2 text-sm font-medium uppercase tracking-widest text-zinc-500">
-                    Jaipur, India
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
+          <li class="edu-step edu-next">
+            <span class="edu-node" aria-hidden="true"></span>
+            <p class="edu-years font-display">2017</p>
+            <p class="mt-1 text-sm text-zinc-500">Mar 2017</p>
+            <p class="mt-5 text-lg leading-8 text-zinc-300">Straight from the diploma into my first iOS role at Relfor Labs.</p>
+            <a href="#experience" class="edu-link mt-4">See my experience <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+        </ol>
       </div>
     </section>
 
