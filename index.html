@@ -492,29 +492,27 @@
       color: rgb(212, 212, 216);
     }
 
-    .app-highlight {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      border-radius: 1.25rem;
+    .now-panel {
       border: 1px solid rgba(255, 255, 255, 0.08);
-      background: linear-gradient(160deg, rgba(24, 24, 27, 0.9), rgba(9, 9, 11, 0.95));
-      padding: 1rem 1.25rem;
-      transition: border-color 250ms ease, transform 250ms ease;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.10), transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(167, 139, 250, 0.08), transparent 40%),
+        rgba(9, 9, 11, 0.9);
     }
 
-    .app-highlight:hover {
-      border-color: rgba(103, 232, 249, 0.35);
-      transform: translateY(-2px);
+    .now-dot {
+      height: 0.55rem;
+      width: 0.55rem;
+      border-radius: 9999px;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15), 0 0 14px rgba(52, 211, 153, 0.6);
     }
 
-    .app-highlight:focus-visible {
-      outline: 2px solid #67e8f9;
-      outline-offset: 3px;
-    }
-
-    .app-highlight .app-icon {
-      flex-shrink: 0;
+    @media (min-width: 768px) {
+      .now-item { padding: 0 2rem; }
+      .now-item:first-child { padding-left: 0; }
+      .now-item:last-child { padding-right: 0; }
+      .now-item + .now-item { border-left: 1px solid rgba(255, 255, 255, 0.06); }
     }
 
     /* Raleway defaults to old-style figures; use lining numbers for stats */
@@ -800,60 +798,26 @@
           </div>
         </div>
 
-        <!-- App highlights -->
-        <div class="mt-16">
-          <h3 class="mb-5 text-xl font-semibold text-white">Some of the apps I've worked on</h3>
-          <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <li>
-              <a href="https://apps.apple.com/us/app/empower-you-unlimited-audio/id1491157984" target="_blank" rel="noopener noreferrer" class="app-highlight group">
-                <span class="app-icon" style="--c1:#ec4899;--c2:#831843;" aria-hidden="true">HH</span>
-                <span class="min-w-0 flex-1">
-                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <span class="font-semibold text-white">Hay House Unlimited Audio</span>
-                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.9 <span class="text-zinc-500">· 8.6K ratings</span></span>
-                  </span>
-                  <span class="mt-1 block text-sm leading-6 text-zinc-400">Built from scratch · 50K+ users</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="https://apps.apple.com/us/app/atoms-from-atomic-habits/id6474421906" target="_blank" rel="noopener noreferrer" class="app-highlight group">
-                <span class="app-icon" style="--c1:#a855f7;--c2:#4c1d95;" aria-hidden="true">At</span>
-                <span class="min-w-0 flex-1">
-                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <span class="font-semibold text-white">Atoms · Atomic Habits</span>
-                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.8 <span class="text-zinc-500">· 11K ratings</span></span>
-                  </span>
-                  <span class="mt-1 block text-sm leading-6 text-zinc-400">Features, the Apple Watch app, and widgets</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="https://apps.apple.com/us/app/expedia-hotels-flights-cars/id427916203" target="_blank" rel="noopener noreferrer" class="app-highlight group">
-                <span class="app-icon" style="--c1:#0ea5e9;--c2:#0c4a6e;" aria-hidden="true">Ex</span>
-                <span class="min-w-0 flex-1">
-                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <span class="font-semibold text-white">Expedia</span>
-                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.8 <span class="text-zinc-500">· 6M ratings</span></span>
-                  </span>
-                  <span class="mt-1 block text-sm leading-6 text-zinc-400">Seat selection, bag selection, and add-ons</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="https://apps.apple.com/us/app/id1569903470" target="_blank" rel="noopener noreferrer" class="app-highlight group">
-                <span class="app-icon" style="--c1:#22c55e;--c2:#065f46;" aria-hidden="true">SH</span>
-                <span class="min-w-0 flex-1">
-                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <span class="font-semibold text-white">Supra Human</span>
-                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.9 <span class="text-zinc-500">· 969 ratings</span></span>
-                  </span>
-                  <span class="mt-1 block text-sm leading-6 text-zinc-400">From architecture to App Store launch</span>
-                </span>
-              </a>
-            </li>
-          </ul>
-          <p class="mt-4 text-xs text-zinc-500">Ratings from the US App Store, December 2026.</p>
+        <!-- Right now -->
+        <div class="now-panel mt-16 rounded-3xl p-6 sm:p-8">
+          <h3 class="mb-6 inline-flex items-center gap-2.5 text-xl font-semibold text-white">
+            <span class="now-dot" aria-hidden="true"></span>
+            Right now
+          </h3>
+          <dl class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-0">
+            <div class="now-item">
+              <dt class="text-sm font-medium text-cyan-200/80">Working on</dt>
+              <dd class="mt-2 leading-7 text-zinc-300">Leading iOS delivery for client apps at Ayrin Digital, from first scoping call to release.</dd>
+            </div>
+            <div class="now-item">
+              <dt class="text-sm font-medium text-cyan-200/80">Learning</dt>
+              <dd class="mt-2 leading-7 text-zinc-300">React Native, so I can take on cross-platform projects alongside native iOS.</dd>
+            </div>
+            <div class="now-item">
+              <dt class="text-sm font-medium text-cyan-200/80">Exploring</dt>
+              <dd class="mt-2 leading-7 text-zinc-300">MCP and agentic workflows with Claude Code, and where they genuinely speed up mobile work.</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
