@@ -492,38 +492,34 @@
       color: rgb(212, 212, 216);
     }
 
-    .about-facts {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.10), transparent 40%),
-        radial-gradient(circle at 85% 100%, rgba(167, 139, 250, 0.10), transparent 40%),
-        rgba(9, 9, 11, 0.9);
-    }
-
-    .about-fact {
+    .app-highlight {
       display: flex;
-      flex-direction: column;
-      padding: 1.5rem 1.25rem;
+      align-items: center;
+      gap: 1rem;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(160deg, rgba(24, 24, 27, 0.9), rgba(9, 9, 11, 0.95));
+      padding: 1rem 1.25rem;
+      transition: border-color 250ms ease, transform 250ms ease;
     }
 
-    @media (min-width: 640px) {
-      .about-fact { padding: 2rem 1.75rem; }
+    .app-highlight:hover {
+      border-color: rgba(103, 232, 249, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .app-highlight:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 3px;
+    }
+
+    .app-highlight .app-icon {
+      flex-shrink: 0;
     }
 
     /* Raleway defaults to old-style figures; use lining numbers for stats */
     .font-display {
       font-variant-numeric: lining-nums;
-    }
-
-    .about-fact + .about-fact {
-      border-left: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    @media (max-width: 639px) {
-      .about-fact + .about-fact {
-        border-left: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-      }
     }
   </style>
 </head>
@@ -678,6 +674,7 @@
               <div class="phone-widget mt-5 rounded-[1.4rem] p-4">
                 <p class="text-xs font-medium text-cyan-200/80">Building iOS apps for</p>
                 <p class="mt-1 font-display text-3xl font-bold text-white">9+ years</p>
+                <p class="mt-1 text-xs text-zinc-400">10+ apps across 7 industries</p>
               </div>
 
               <ul class="mt-5 grid grid-cols-4 gap-x-3 gap-y-4">
@@ -803,21 +800,61 @@
           </div>
         </div>
 
-        <!-- Proof points -->
-        <dl class="about-facts mt-16 grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-3">
-          <div class="about-fact">
-            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">apps shipped to the App Store</dt>
-            <dd class="order-1 font-display text-4xl font-bold text-white md:text-5xl">10+</dd>
-          </div>
-          <div class="about-fact">
-            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">users on Hay House Unlimited Audio, an app I built from scratch</dt>
-            <dd class="order-1 font-display text-4xl font-bold text-white md:text-5xl">50K+</dd>
-          </div>
-          <div class="about-fact">
-            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">App Store rating for Hay House, from 8.6K ratings</dt>
-            <dd class="order-1 font-display text-4xl font-bold text-white md:text-5xl">4.9<span class="ml-1 align-[0.18em] text-[0.6em] text-cyan-300" aria-label="stars">★</span></dd>
-          </div>
-        </dl>
+        <!-- App highlights -->
+        <div class="mt-16">
+          <h3 class="mb-5 text-xl font-semibold text-white">Some of the apps I've worked on</h3>
+          <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <li>
+              <a href="https://apps.apple.com/us/app/empower-you-unlimited-audio/id1491157984" target="_blank" rel="noopener noreferrer" class="app-highlight group">
+                <span class="app-icon" style="--c1:#ec4899;--c2:#831843;" aria-hidden="true">HH</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span class="font-semibold text-white">Hay House Unlimited Audio</span>
+                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.9 <span class="text-zinc-500">· 8.6K ratings</span></span>
+                  </span>
+                  <span class="mt-1 block text-sm leading-6 text-zinc-400">Built from scratch · 50K+ users</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="https://apps.apple.com/us/app/atoms-from-atomic-habits/id6474421906" target="_blank" rel="noopener noreferrer" class="app-highlight group">
+                <span class="app-icon" style="--c1:#a855f7;--c2:#4c1d95;" aria-hidden="true">At</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span class="font-semibold text-white">Atoms · Atomic Habits</span>
+                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.8 <span class="text-zinc-500">· 11K ratings</span></span>
+                  </span>
+                  <span class="mt-1 block text-sm leading-6 text-zinc-400">Features, the Apple Watch app, and widgets</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="https://apps.apple.com/us/app/expedia-hotels-flights-cars/id427916203" target="_blank" rel="noopener noreferrer" class="app-highlight group">
+                <span class="app-icon" style="--c1:#0ea5e9;--c2:#0c4a6e;" aria-hidden="true">Ex</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span class="font-semibold text-white">Expedia</span>
+                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.8 <span class="text-zinc-500">· 6M ratings</span></span>
+                  </span>
+                  <span class="mt-1 block text-sm leading-6 text-zinc-400">Seat selection, bag selection, and add-ons</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="https://apps.apple.com/us/app/id1569903470" target="_blank" rel="noopener noreferrer" class="app-highlight group">
+                <span class="app-icon" style="--c1:#22c55e;--c2:#065f46;" aria-hidden="true">SH</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span class="font-semibold text-white">Supra Human</span>
+                    <span class="text-sm text-zinc-300"><span class="text-cyan-300" aria-hidden="true">★</span> 4.9 <span class="text-zinc-500">· 969 ratings</span></span>
+                  </span>
+                  <span class="mt-1 block text-sm leading-6 text-zinc-400">From architecture to App Store launch</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <p class="mt-4 text-xs text-zinc-500">Ratings from the US App Store, December 2026.</p>
+        </div>
       </div>
     </section>
 
@@ -1159,7 +1196,7 @@
               </div>
 
               <ul class="space-y-3 leading-7 text-gray-300">
-                <li class="exp-point">Built features for Atoms, the official Atomic Habits app, with 50K+ users and a 4.8-star average across 850+ App Store ratings.</li>
+                <li class="exp-point">Built features for Atoms, the official Atomic Habits app, with 50K+ users and a 4.8-star average across 11K App Store ratings.</li>
                 <li class="exp-point">Launched the Apple Watch app and 4+ iOS and watchOS widgets built with WidgetKit.</li>
                 <li class="exp-point">Improved code quality and development workflows with a focus on Clean Architecture.</li>
               </ul>
@@ -1189,9 +1226,8 @@
               </div>
 
               <ul class="space-y-3 leading-7 text-gray-300">
-                <li class="exp-point">Developed flight booking features for the Expedia iOS app, used by millions of travelers.</li>
-                <li class="exp-point">Built and enhanced the seat selection and baggage selection experiences.</li>
-                <li class="exp-point">Improved performance and stability by profiling with Instruments, refactoring, and fixing memory leaks and retain cycles.</li>
+                <li class="exp-point">Built the seat selection, bag selection, and add-ons features in the flight booking flow of the Expedia iOS app.</li>
+                <li class="exp-point">Worked on app improvements for performance and stability: profiling with Instruments, refactoring, and fixing memory leaks and retain cycles.</li>
                 <li class="exp-point">Worked with product, design, and QA in an Agile team to ship features to production.</li>
               </ul>
             </article>
@@ -1328,7 +1364,7 @@
               <span class="rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-medium uppercase tracking-wider text-zinc-500">Flights</span>
             </div>
             <p class="flex-grow text-base leading-7 text-gray-400">
-              Travel platform focused on flight booking, trip planning, baggage selection, seat selection, and smooth customer booking flows.
+              Travel booking app. I worked on seat selection, bag selection, and add-ons in the flight booking flow, plus app improvements.
             </p>
             <a href="https://apps.apple.com/us/app/expedia-hotels-flights-cars/id427916203" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-1 text-sm font-normal text-zinc-400 underline decoration-zinc-700 underline-offset-4 transition hover:text-white hover:decoration-zinc-300">
               App Store
