@@ -442,6 +442,87 @@
       background: rgba(103, 232, 249, 0.75);
       box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
     }
+
+    /* About */
+    .about-principles {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(160deg, rgba(24, 24, 27, 0.9), rgba(9, 9, 11, 0.95));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .principle {
+      display: flex;
+      gap: 1rem;
+      border-radius: 1.25rem;
+      padding: 1.1rem 1rem;
+      transition: background-color 250ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .principle { padding: 1.1rem 1.5rem; }
+    }
+
+    .principle + .principle {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .principle:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .principle-icon {
+      display: flex;
+      height: 2.5rem;
+      width: 2.5rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(var(--accent), 0.35);
+      background: rgba(var(--accent), 0.10);
+      color: rgb(var(--accent));
+    }
+
+    .industry-chip {
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.45rem 1rem;
+      font-size: 0.875rem;
+      color: rgb(212, 212, 216);
+    }
+
+    .about-facts {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 100%, rgba(167, 139, 250, 0.10), transparent 40%),
+        rgba(9, 9, 11, 0.9);
+    }
+
+    .about-fact {
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .about-fact { padding: 2rem 1.75rem; }
+    }
+
+    /* Raleway defaults to old-style figures; use lining numbers for stats */
+    .font-display {
+      font-variant-numeric: lining-nums;
+    }
+
+    .about-fact + .about-fact {
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 1023px) {
+      .about-fact:nth-child(3) { border-left: 0; }
+      .about-fact:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    }
   </style>
 </head>
 
@@ -639,90 +720,107 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about" class="bg-zinc-950 px-6 py-24">
-      <div class="mx-auto max-w-6xl">
-        <div class="mb-14 text-center">
-          <h2 class="mb-4 text-4xl font-bold md:text-5xl">
-            About Me
-          </h2>
+    <section id="about" class="relative overflow-hidden bg-zinc-950 px-6 py-24 md:py-28">
+      <div class="pointer-events-none absolute -left-40 top-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
 
-          <p class="mx-auto max-w-3xl text-lg leading-8 text-gray-400">
-            A closer look at my experience, engineering mindset, and current learning focus.
-          </p>
-        </div>
+      <div class="relative mx-auto max-w-6xl">
+        <h2 class="mb-14 text-center text-4xl font-bold md:text-5xl">
+          About Me
+        </h2>
 
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-5">
-          <article class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-black p-8 shadow-2xl shadow-black/20 lg:col-span-2">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<div class="mb-8 inline-flex items-end gap-3">
-              <span class="text-6xl font-bold leading-none text-white">9+</span>
-              <span class="pb-2 text-sm font-semibold uppercase tracking-widest text-zinc-500">Years</span>
-            </div>
-
-            <h3 class="mb-5 inline-flex items-center gap-3 text-2xl font-semibold text-white">
-              <span aria-hidden="true" class="text-3xl leading-none" style="font-family: -apple-system, BlinkMacSystemFont, sans-serif;"></span>
-              iOS Application Development
-            </h3>
-
-            <p class="leading-8 text-gray-400">
-              I’ve worked on consumer and enterprise applications across travel, fintech, fitness, logistics, lifestyle, ecommerce and media domains. I focus on building performant, reliable, and user-centric applications while continuously evolving with modern technologies, engineering practices, and product thinking.
+        <div class="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <!-- Story -->
+          <div>
+            <p class="about-lead font-display text-2xl font-semibold leading-snug text-white md:text-[1.85rem] md:leading-[1.35]">
+              I've been building iOS apps since 2017, and the part I enjoy most is the whole journey: sitting with a client to work out what they really need, shaping the architecture, and watching the app go live on the App Store.
             </p>
 
-            <div class="mt-8 flex flex-wrap gap-3">
-              <span class="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300">Travel</span>
-              <span class="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300">Fintech</span>
-              <span class="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300">Fitness</span>
-              <span class="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300">Logistics</span>
-              <span class="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300">Lifestyle</span>
-              <span class="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300">Ecommerce</span>
-              <span class="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300">Media</span>
+            <p class="mt-7 max-w-[62ch] text-lg leading-8 text-zinc-400">
+              Along the way I've worked at product companies like Expedia and Atomic Dev and at client studios like Mutual Mobile, shipping apps for travel, banking, fitness, energy, and more. Today I lead iOS at Ayrin Digital, where I also mentor engineers and bring Claude into our everyday workflow.
+            </p>
+
+            <p class="mt-6 inline-flex items-center gap-2 text-sm text-zinc-500">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+              Based in Hyderabad, India
+            </p>
+
+            <div class="mt-10">
+              <p class="mb-4 text-sm font-medium text-zinc-400">Industries I've shipped for</p>
+              <ul class="flex flex-wrap gap-2.5">
+                <li class="industry-chip">Travel</li>
+                <li class="industry-chip">Fintech</li>
+                <li class="industry-chip">Health &amp; Fitness</li>
+                <li class="industry-chip">Audio &amp; Media</li>
+                <li class="industry-chip">Energy</li>
+                <li class="industry-chip">Mobility &amp; Logistics</li>
+                <li class="industry-chip">Government</li>
+              </ul>
             </div>
-          </article>
+          </div>
 
-          <div class="grid grid-cols-1 gap-8 lg:col-span-3">
-            <article class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 p-8 transition duration-300 hover:-translate-y-2">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<div class="mb-5 flex items-center gap-4">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                    <path d="M12 8V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
+          <!-- How I work -->
+          <div class="about-principles rounded-3xl p-2">
+            <h3 class="px-4 pb-2 pt-6 text-xl font-semibold text-white sm:px-6">How I work</h3>
+            <ul>
+              <li class="principle">
+                <span class="principle-icon" style="--accent: 103, 232, 249;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 12.5L11 15.5L16.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold text-white">Own it end to end</p>
+                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">From the RFP and estimates to architecture, code reviews, and the release build.</p>
                 </div>
-
-                <h3 class="text-2xl font-semibold text-white">
-                  Engineering Philosophy
-                </h3>
-              </div>
-
-              <p class="leading-8 text-gray-400">
-                I enjoy solving complex technical challenges, improving application performance, and building maintainable systems that balance product quality with engineering efficiency. I actively leverage modern AI tools and developer workflows to improve productivity, accelerate development, and keep applications aligned with modern engineering standards and evolving technologies.
-              </p>
-            </article>
-
-            <article class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 p-8 transition duration-300 hover:-translate-y-2">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
-            <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
-<div class="mb-5 flex items-center gap-4">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M13 3L4 14H11L10 21L20 9H13L13 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
+              </li>
+              <li class="principle">
+                <span class="principle-icon" style="--accent: 56, 189, 248;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3L4 14H11L10 21L20 9H13L13 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold text-white">Make it fast, keep it clean</p>
+                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">Profiling with Instruments, fixing leaks and retain cycles, and an architecture that stays easy to change.</p>
                 </div>
-
-                <h3 class="text-2xl font-semibold text-white">
-                  Current Focus
-                </h3>
-              </div>
-
-              <p class="leading-8 text-gray-400">
-                Currently exploring AI, full-stack development, and modern developer tooling alongside iOS engineering. Interested in intelligent product experiences, automation workflows, and emerging technologies shaping the future of software development.
-              </p>
-            </article>
+              </li>
+              <li class="principle">
+                <span class="principle-icon" style="--accent: 52, 211, 153;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 20C2.5 16.4 5.4 14 9 14C12.6 14 15.5 16.4 15.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 8V14M15 11H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold text-white">Lift the team</p>
+                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">Code reviews, mentoring, and habits that outlast a project, like Appium test automation and Xcode Cloud CI/CD.</p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-icon" style="--accent: 167, 139, 250;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold text-white">Use AI with judgment</p>
+                  <p class="mt-1 text-[0.95rem] leading-7 text-zinc-400">Claude Code and agentic workflows speed up delivery, while reviews and tests keep the quality bar where it belongs.</p>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
+
+        <!-- Proof points -->
+        <dl class="about-facts mt-16 grid grid-cols-2 overflow-hidden rounded-3xl lg:grid-cols-4">
+          <div class="about-fact">
+            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">apps shipped to the App Store</dt>
+            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">10+</dd>
+          </div>
+          <div class="about-fact">
+            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">travelers using the Expedia booking flows I built</dt>
+            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">Millions</dd>
+          </div>
+          <div class="about-fact">
+            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">App Store rating for Atoms, across 850+ reviews</dt>
+            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">4.8<span class="ml-1 align-[0.18em] text-[0.6em] text-cyan-300" aria-label="stars">★</span></dd>
+          </div>
+          <div class="about-fact">
+            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">person team where I lead iOS today</dt>
+            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">15–20</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
