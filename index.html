@@ -25,7 +25,9 @@
   <meta name="twitter:description" content="Lead engineer building iOS apps across travel, fintech, fitness, and media, with a growing focus on AI-powered products." />
   <meta name="twitter:image" content="https://www.ajaykokcha.com/og-image.png" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='%2367e8f9'%3EAK%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -230,6 +232,183 @@
     .product-card:nth-child(9) { --accent-glow: rgba(6, 182, 212, 0.18); --accent-border: rgba(6, 182, 212, 0.46); --accent-line: rgba(6, 182, 212, 0.75); --accent-shadow: rgba(6, 182, 212, 0.12); }
     .product-card:nth-child(10) { --accent-glow: rgba(244, 114, 182, 0.17); --accent-border: rgba(244, 114, 182, 0.42); --accent-line: rgba(244, 114, 182, 0.72); --accent-shadow: rgba(244, 114, 182, 0.12); }
     .product-card:nth-child(11) { --accent-glow: rgba(129, 140, 248, 0.18); --accent-border: rgba(129, 140, 248, 0.46); --accent-line: rgba(129, 140, 248, 0.75); --accent-shadow: rgba(129, 140, 248, 0.12); }
+
+    /* Hero: certification chip */
+    .cert-chip {
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      background: linear-gradient(120deg, rgba(34, 211, 238, 0.10), rgba(167, 139, 250, 0.08));
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+    }
+
+    .cert-chip:hover {
+      border-color: rgba(103, 232, 249, 0.55);
+      box-shadow: 0 0 56px rgba(34, 211, 238, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* Hero: phone */
+    .phone-frame {
+      background: linear-gradient(150deg, #3f3f46, #18181b 30%, #09090b 70%, #27272a);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 40px 100px rgba(0, 0, 0, 0.7),
+        0 0 80px rgba(34, 211, 238, 0.08);
+    }
+
+    .phone-screen {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.32), transparent 45%),
+        radial-gradient(circle at 90% 60%, rgba(167, 139, 250, 0.30), transparent 50%),
+        radial-gradient(circle at 30% 100%, rgba(14, 165, 233, 0.22), transparent 45%),
+        #05070a;
+    }
+
+    .phone-widget {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+    }
+
+    .app-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: 0.9rem;
+      outline: none;
+      animation: tileIn 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+      animation-delay: calc(450ms + var(--i) * 55ms);
+    }
+
+    .app-icon {
+      display: flex;
+      height: 3.25rem;
+      width: 3.25rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.85rem;
+      background: linear-gradient(145deg, var(--c1), var(--c2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px rgba(0, 0, 0, 0.35);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+      transition: transform 200ms ease;
+    }
+
+    .app-name {
+      max-width: 4.25rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.62rem;
+      letter-spacing: -0.01em;
+      color: rgba(244, 244, 245, 0.9);
+    }
+
+    .app-tile:hover .app-icon,
+    .app-tile:focus-visible .app-icon {
+      transform: scale(1.08);
+    }
+
+    .app-tile:focus-visible .app-icon,
+    .dock-icon:focus-visible {
+      box-shadow: 0 0 0 2px #000, 0 0 0 4px #67e8f9;
+    }
+
+    .phone-dock {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px);
+    }
+
+    .dock-icon {
+      display: flex;
+      height: 3.25rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: #09090b;
+      outline: none;
+      transition: transform 200ms ease;
+    }
+
+    .dock-icon:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes tileIn {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-tile { animation: none; }
+      .hero-name { animation: none; }
+    }
+
+    /* Skills */
+    .skill-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(var(--accent), 0.14), transparent 45%),
+        linear-gradient(160deg, rgba(24, 24, 27, 0.95), rgba(9, 9, 11, 0.98));
+      transition: border-color 300ms ease, transform 300ms ease;
+    }
+
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 2rem auto 2rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent), 0.8), transparent);
+    }
+
+    .skill-card:hover {
+      border-color: rgba(var(--accent), 0.35);
+      transform: translateY(-4px);
+    }
+
+    .skill-icon {
+      border: 1px solid rgba(var(--accent), 0.35);
+      background: rgba(var(--accent), 0.10);
+      color: rgb(var(--accent));
+    }
+
+    .skill-chip {
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgb(228, 228, 231);
+      transition: border-color 200ms ease, color 200ms ease;
+    }
+
+    .skill-card:hover .skill-chip {
+      border-color: rgba(var(--accent), 0.25);
+    }
+
+    /* Experience points */
+    .exp-point {
+      position: relative;
+      padding-left: 1.4rem;
+    }
+
+    .exp-point::before {
+      content: "";
+      position: absolute;
+      left: 0.15rem;
+      top: 0.7rem;
+      height: 0.4rem;
+      width: 0.4rem;
+      border-radius: 9999px;
+      background: rgba(103, 232, 249, 0.75);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+    }
   </style>
 </head>
 
@@ -314,41 +493,114 @@
 
   <main>
     <!-- HERO SECTION -->
-    <section id="home" class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-28 text-center">
+    <section id="home" class="relative overflow-hidden px-6 pb-20 pt-32 lg:flex lg:min-h-screen lg:items-center lg:pb-16">
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.14),_transparent_34%),linear-gradient(to_bottom,_rgba(24,24,27,0.9),_#000_58%)]"></div>
       <div class="hero-grid absolute inset-0 opacity-70"></div>
       <div class="hero-orb absolute -top-32 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full blur-3xl"></div>
       <div class="absolute bottom-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
 
-      <div class="relative z-10 mx-auto max-w-5xl">
-        <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-zinc-300 shadow-2xl shadow-black/20 backdrop-blur-xl">
-          <span class="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.75)]"></span>
-          Lead Engineer, iOS · AI Explorer · Product-minded Developer
+      <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-[1.25fr_0.75fr]">
+        <div class="text-center lg:text-left">
+          <a
+            href="https://www.credly.com/badges/93ba9727-d86a-4d8f-b19f-2cf5654c4483/public_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cert-chip group mb-8 inline-flex items-center gap-3 rounded-2xl py-2 pl-2 pr-4 text-left transition duration-300"
+            aria-label="Claude Certified Architect – Foundations, issued by Anthropic. View credential on Credly"
+          >
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 to-violet-400 text-black">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2.5L14.2 4.3L17 4.1L17.9 6.8L20.3 8.3L19.4 11L20.3 13.7L17.9 15.2L17 17.9L14.2 17.7L12 19.5L9.8 17.7L7 17.9L6.1 15.2L3.7 13.7L4.6 11L3.7 8.3L6.1 6.8L7 4.1L9.8 4.3L12 2.5Z" fill="currentColor" />
+                <path d="M8.5 11L11 13.5L15.5 9" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="flex flex-col leading-tight">
+              <span class="text-sm font-semibold text-white">Claude Certified Architect – Foundations</span>
+              <span class="mt-0.5 text-xs text-zinc-400 transition group-hover:text-cyan-200">Certified by Anthropic · View credential</span>
+            </span>
+          </a>
+
+          <h1 class="font-display font-bold tracking-tight">
+            <span class="block text-2xl text-zinc-300 md:text-3xl">Hi, I'm</span>
+            <span class="hero-name mt-1 block pb-2 text-5xl leading-[1.05] min-[400px]:text-6xl md:text-8xl">Ajay Kokcha</span>
+          </h1>
+
+          <p class="mt-5 text-2xl font-semibold text-white md:text-3xl">
+            Lead Engineer, iOS
+          </p>
+
+          <p class="mx-auto mt-5 max-w-xl text-lg leading-8 text-zinc-400 lg:mx-0">
+            9+ years building and shipping iOS apps in Swift and SwiftUI. I own delivery end to end, from client scoping and architecture to App Store release, and bring AI-assisted development into everyday mobile work.
+          </p>
+
+          <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+            <a href="#projects" class="w-fit rounded-xl bg-white px-6 py-3 font-semibold text-black shadow-2xl shadow-white/10 transition duration-300 hover:scale-105 hover:bg-zinc-200">
+              Explore Portfolio
+            </a>
+
+            <a href="#contact" class="w-fit rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3 font-semibold text-white backdrop-blur-xl transition duration-300 hover:border-white/30 hover:bg-white/[0.08]">
+              Start a Conversation
+            </a>
+          </div>
         </div>
 
-        <h1 class="mb-6 font-display text-5xl font-bold leading-tight tracking-tight md:text-7xl lg:text-8xl">
-          Hi, I'm
-          <span class="hero-name block md:inline">
-            Ajay Kokcha
-          </span>
-        </h1>
+        <!-- Phone: a home screen of the apps Ajay has shipped -->
+        <div class="relative mx-auto" aria-label="Home screen of apps I've worked on">
+          <div class="absolute -inset-10 rounded-full bg-[radial-gradient(circle,_rgba(103,232,249,0.18),_rgba(167,139,250,0.10)_45%,_transparent_70%)] blur-2xl"></div>
 
-        <p class="mx-auto mb-5 max-w-3xl text-xl font-semibold leading-8 text-zinc-100 md:text-3xl">
-          Building modern mobile experiences with a growing focus on AI-powered products and emerging technologies.
-        </p>
+          <div class="phone-frame relative w-[292px] rounded-[3rem] p-[10px]">
+            <div class="phone-screen relative flex h-[600px] flex-col overflow-hidden rounded-[2.4rem] px-5 pb-4 pt-3">
+              <div class="flex items-center justify-between px-2 text-[13px] font-semibold text-white">
+                <span>9:41</span>
+                <span class="h-[26px] w-[86px] rounded-full bg-black"></span>
+                <span class="flex items-center gap-1" aria-hidden="true">
+                  <svg class="h-3 w-4" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg class="h-3 w-6" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3" stroke="currentColor" opacity="0.5"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity="0.5"/></svg>
+                </span>
+              </div>
 
-        <p class="mx-auto mb-10 max-w-3xl text-lg leading-8 text-gray-400 md:text-xl">
-          I craft production-grade iOS applications, explore full-stack engineering, and use modern AI tools to improve how products are designed, built, and delivered.
-        </p>
+              <div class="phone-widget mt-5 rounded-[1.4rem] p-4">
+                <p class="text-xs font-medium text-cyan-200/80">Shipping iOS since 2017</p>
+                <p class="mt-1 font-display text-3xl font-bold text-white">9+ years</p>
+                <p class="mt-1 text-xs text-zinc-400">10+ apps across 7 industries</p>
+              </div>
 
-        <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href="#projects" class="w-fit rounded-xl bg-white px-6 py-3 font-semibold text-black shadow-2xl shadow-white/10 transition duration-300 hover:scale-105 hover:bg-zinc-200">
-            Explore Portfolio
-          </a>
+              <ul class="mt-5 grid grid-cols-4 gap-x-3 gap-y-4">
+                <li><a href="#projects" class="app-tile" style="--c1:#22c55e;--c2:#065f46;--i:0"><span class="app-icon">SH</span><span class="app-name">Supra Human</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#a855f7;--c2:#4c1d95;--i:1"><span class="app-icon">At</span><span class="app-name">Atoms</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#0ea5e9;--c2:#0c4a6e;--i:2"><span class="app-icon">Ex</span><span class="app-name">Expedia</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#fb923c;--c2:#7c2d12;--i:3"><span class="app-icon">Dw</span><span class="app-name">Dealerware</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#14b8a6;--c2:#134e4a;--i:4"><span class="app-icon">Fi</span><span class="app-name">Fi Money</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#3b82f6;--c2:#1e3a8a;--i:5"><span class="app-icon">TC</span><span class="app-name">TransCore</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#ec4899;--c2:#831843;--i:6"><span class="app-icon">HH</span><span class="app-name">Hay House</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#eab308;--c2:#713f12;--i:7"><span class="app-icon">Er</span><span class="app-name">ERCOT</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#06b6d4;--c2:#164e63;--i:8"><span class="app-icon">BF</span><span class="app-name">BassForecast</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#f472b6;--c2:#701a75;--i:9"><span class="app-icon">CN</span><span class="app-name">Crustacean</span></a></li>
+                <li><a href="#projects" class="app-tile" style="--c1:#818cf8;--c2:#312e81;--i:10"><span class="app-icon">CT</span><span class="app-name">CurbTown</span></a></li>
+              </ul>
 
-          <a href="#contact" class="w-fit rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3 font-semibold text-white backdrop-blur-xl transition duration-300 hover:border-white/30 hover:bg-white/[0.08]">
-            Start a Conversation
-          </a>
+              <div class="mt-auto">
+                <div class="mb-3 flex justify-center gap-1.5" aria-hidden="true">
+                  <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                  <span class="h-1.5 w-1.5 rounded-full bg-white/30"></span>
+                </div>
+                <div class="phone-dock grid grid-cols-4 gap-3 rounded-[1.6rem] p-3">
+                  <a href="mailto:ajaykokcha@gmail.com" class="dock-icon" aria-label="Email Ajay">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <a href="https://www.linkedin.com/in/ajay-kokcha-7bb12386/" target="_blank" rel="noopener noreferrer" class="dock-icon" aria-label="LinkedIn profile">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21C4 16.6 7.6 14 12 14C16.4 14 20 16.6 20 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </a>
+                  <a href="https://github.com/AjayKokcha" target="_blank" rel="noopener noreferrer" class="dock-icon" aria-label="GitHub profile">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7L3 12L8 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7L21 12L16 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 5L10.5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </a>
+                  <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="dock-icon" aria-label="Download resume">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13H15M9 17H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -443,189 +695,141 @@
 
     <!-- SKILLS SECTION -->
     <section id="skills" class="px-6 py-24">
-      <div class="mx-auto max-w-6xl text-center">
-        <h2 class="mb-6 text-4xl font-bold md:text-5xl">
-          Skills
-        </h2>
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-14 text-center">
+          <h2 class="mb-6 text-4xl font-bold md:text-5xl">
+            Skills
+          </h2>
 
-        <p class="mx-auto mb-14 max-w-3xl text-lg leading-8 text-gray-400">
-          Technologies, architecture patterns, tools, and engineering practices I use to build scalable production-grade iOS applications.
-        </p>
+          <p class="mx-auto max-w-3xl text-lg leading-8 text-gray-400">
+            What I bring to a team, from leading delivery with clients to writing the Swift that ships.
+          </p>
+        </div>
 
-        <div class="grid grid-cols-1 gap-8 text-left md:grid-cols-2 lg:grid-cols-3">
-          <article class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-sky-950/40 p-8 transition duration-300 hover:-translate-y-2">
-                        <div class="mb-4 flex items-center gap-4">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Leadership -->
+          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 103, 232, 249;">
+            <div class="mb-5 flex items-center gap-4">
+              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2" />
+                  <path d="M2.5 20C2.5 16.4 5.4 14 9 14C12.6 14 15.5 16.4 15.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M16 4.5C17.7 5 19 6.6 19 8.5C19 10.4 17.7 12 16 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M18 14.5C20.1 15.3 21.5 17.3 21.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-semibold text-white">Leadership &amp; Delivery</h3>
+            </div>
+
+            <p class="mb-6 leading-7 text-zinc-300">
+              I lead iOS within a 15–20 person delivery team, run code reviews, mentor engineers, and work with clients from the first RFP to the App Store release.
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-chip">Team Leadership</span>
+              <span class="skill-chip">Mentoring</span>
+              <span class="skill-chip">Code Reviews</span>
+              <span class="skill-chip">Client Scoping</span>
+              <span class="skill-chip">RFP Analysis</span>
+              <span class="skill-chip">Estimation</span>
+              <span class="skill-chip">Technical Proposals</span>
+              <span class="skill-chip">Agile Delivery</span>
+            </div>
+          </article>
+
+          <!-- iOS -->
+          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 56, 189, 248;">
+            <div class="mb-5 flex items-center gap-4">
+              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M9 2H15C16.1 2 17 2.9 17 4V20C17 21.1 16.1 22 15 22H9C7.9 22 7 21.1 7 20V4C7 2.9 7.9 2 9 2Z" stroke="currentColor" stroke-width="2" />
                   <path d="M11 18H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 </svg>
               </div>
-
-              <h3 class="text-2xl font-semibold text-white">
-                Mobile Engineering
-              </h3>
+              <h3 class="text-2xl font-semibold text-white">iOS Development</h3>
             </div>
 
-            <div class="mb-5 flex flex-wrap gap-2">
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Swift</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">SwiftUI</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">UIKit</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Combine</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Core Data</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Xcode</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">iOS Architecture</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Performance</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Memory</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Apple Watch App</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Widgets</span>
-            </div>
-
-            <p class="text-sm leading-6 text-gray-400">
-              Building high-performance native iOS apps with modern UI frameworks and scalable patterns.
+            <p class="mb-6 leading-7 text-zinc-300">
+              Native apps in Swift and SwiftUI across iPhone, Apple Watch, and widgets, with 10+ apps shipped to the App Store.
             </p>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-chip">Swift</span>
+              <span class="skill-chip">SwiftUI</span>
+              <span class="skill-chip">UIKit</span>
+              <span class="skill-chip">Combine</span>
+              <span class="skill-chip">Swift Concurrency</span>
+              <span class="skill-chip">Core Data</span>
+              <span class="skill-chip">watchOS</span>
+              <span class="skill-chip">WidgetKit</span>
+              <span class="skill-chip">HealthKit</span>
+              <span class="skill-chip">AVFoundation</span>
+              <span class="skill-chip">MapKit</span>
+              <span class="skill-chip">Core Location</span>
+              <span class="skill-chip">REST APIs</span>
+            </div>
           </article>
 
-          <article class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-violet-950/40 p-8 transition duration-300 hover:-translate-y-2">
-                        <div class="mb-4 flex items-center gap-4">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M12 8V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Architecture & Quality -->
+          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 52, 211, 153;">
+            <div class="mb-5 flex items-center gap-4">
+              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+                  <path d="M14 17.5L16.5 20L21 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
-
-              <h3 class="text-2xl font-semibold text-white">
-                Architecture &amp; System Design
-              </h3>
+              <h3 class="text-2xl font-semibold text-white">Architecture &amp; Quality</h3>
             </div>
 
-            <div class="mb-5 flex flex-wrap gap-2">
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Clean</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">MVVM</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">MVC</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Scalable Codebases</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Reusable Components</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">App Lifecycle</span>
-            </div>
-
-            <p class="text-sm leading-6 text-gray-400">
-              Designing maintainable app structures that scale cleanly across large codebases.
+            <p class="mb-6 leading-7 text-zinc-300">
+              Clean, modular codebases that stay easy to change, backed by tests, profiling, and automated releases with Xcode Cloud.
             </p>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-chip">Clean Architecture</span>
+              <span class="skill-chip">MVVM</span>
+              <span class="skill-chip">MVC</span>
+              <span class="skill-chip">Modular Design</span>
+              <span class="skill-chip">XCTest</span>
+              <span class="skill-chip">Appium</span>
+              <span class="skill-chip">Instruments</span>
+              <span class="skill-chip">Memory Management</span>
+              <span class="skill-chip">CI/CD (Xcode Cloud)</span>
+            </div>
           </article>
 
-          <article class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950/40 p-8 transition duration-300 hover:-translate-y-2">
-                        <div class="mb-4 flex items-center gap-4">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M10 13A5 5 0 0 0 17.07 13L19 11.07A5 5 0 0 0 11.93 4L10.8 5.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14 11A5 5 0 0 0 6.93 11L5 12.93A5 5 0 0 0 12.07 20L13.2 18.87" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- AI Engineering -->
+          <article class="skill-card group relative overflow-hidden rounded-3xl p-8" style="--accent: 167, 139, 250;">
+            <div class="mb-5 flex items-center gap-4">
+              <div class="skill-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M18.5 15.5L19.3 17.7L21.5 18.5L19.3 19.3L18.5 21.5L17.7 19.3L15.5 18.5L17.7 17.7L18.5 15.5Z" fill="currentColor" />
                 </svg>
               </div>
-
-              <h3 class="text-2xl font-semibold text-white">
-                APIs &amp; Integrations
-              </h3>
+              <h3 class="text-2xl font-semibold text-white">AI Engineering</h3>
             </div>
 
-            <div class="mb-5 flex flex-wrap gap-2">
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">REST APIs</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Networking</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Backend Integration</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Data Persistence</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Async Workflows</span>
-            </div>
-
-            <p class="text-sm leading-6 text-gray-400">
-              Integrating APIs, handling data flows, and optimizing reliable networking layers.
+            <p class="mb-6 leading-7 text-zinc-300">
+              Claude Certified Architect. I use Claude Code and agentic workflows to speed up delivery across the iOS workflow, and integrate LLMs into products.
             </p>
-          </article>
 
-          <article class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/30 p-8 transition duration-300 hover:-translate-y-2">
-                        <div class="mb-4 flex items-center gap-4">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 3L19 6V11C19 15.55 16.1 19.74 12 21C7.9 19.74 5 15.55 5 11V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M9 12L11 14L15.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-
-              <h3 class="text-2xl font-semibold text-white">
-                Quality Engineering
-              </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-chip">Claude Code</span>
+              <span class="skill-chip">Agentic Workflows</span>
+              <span class="skill-chip">MCP</span>
+              <span class="skill-chip">LLM Integration</span>
+              <span class="skill-chip">AI-assisted Development</span>
             </div>
-
-            <div class="mb-5 flex flex-wrap gap-2">
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Unit Testing</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Appium</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">CI/CD</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Debugging</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Profiling</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Code Quality</span>
-            </div>
-
-            <p class="text-sm leading-6 text-gray-400">
-              Improving reliability through testing, profiling, debugging, and release workflows.
-            </p>
-          </article>
-
-          <article class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-rose-950/30 p-8 transition duration-300 hover:-translate-y-2">
-                        <div class="mb-4 flex items-center gap-4">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  <path d="M12 8V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  <path d="M7 4H17C18.1 4 19 4.9 19 6V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18V6C5 4.9 5.9 4 7 4Z" stroke="currentColor" stroke-width="2" />
-                </svg>
-              </div>
-
-              <h3 class="text-2xl font-semibold text-white">
-                Developer Workflow &amp; Collaboration
-              </h3>
-            </div>
-
-            <div class="mb-5 flex flex-wrap gap-2">
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Git</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">JIRA</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">VS Code</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Agile</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Collaboration</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Ownership</span>
-            </div>
-
-            <p class="text-sm leading-6 text-gray-400">
-              Leading delivery across product, design, QA, and backend collaboration.
-            </p>
-          </article>
-
-          <article class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-cyan-950/40 p-8 transition duration-300 hover:-translate-y-2">
-                        <div class="mb-4 flex items-center gap-4">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-black text-white">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M13 3L4 14H11L10 21L20 9H13L13 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-
-              <h3 class="text-2xl font-semibold text-white">
-                Apple Frameworks &amp; Services
-              </h3>
-            </div>
-
-            <div class="mb-5 flex flex-wrap gap-2">
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Swift Concurrency</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">HealthKit</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">AVFoundation</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">MapKit</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Core Location</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">APNs</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Firebase</span>
-            </div>
-
-            <p class="text-sm leading-6 text-gray-400">
-              The platform APIs behind the health, audio, location, and notification features in apps I've shipped.
-            </p>
           </article>
         </div>
+
+        <p class="mt-10 text-center text-sm leading-7 text-zinc-500">
+          Everyday tools: Xcode, Git, Jira, Firebase (Crashlytics, Analytics), APNs, CocoaPods, VS Code
+        </p>
       </div>
     </section>
 
@@ -770,7 +974,7 @@
           <div class="absolute left-4 top-0 hidden h-full w-px bg-gradient-to-b from-cyan-300/80 via-zinc-700/80 to-transparent md:block"></div>
 
           <div class="space-y-8">
-            <article class="group relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-zinc-900 via-zinc-900 to-cyan-950/35 p-8 text-left shadow-2xl shadow-black/30 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-cyan-950/20 md:ml-14">
+            <article class="group relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-zinc-900 via-zinc-900 to-cyan-950/35 p-6 md:p-8 text-left shadow-2xl shadow-black/30 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-cyan-950/20 md:ml-14">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-cyan-300 bg-black shadow-[0_0_28px_rgba(34,211,238,0.55)] md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300"></span></span>
@@ -787,17 +991,23 @@
                   </p>
                 </div>
 
-                <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                  2024 – Present
-                </span>
+                <div class="flex flex-col gap-2 md:items-end">
+                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Dec 2024 – Present</span>
+                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Remote · Hyderabad</span>
+                </div>
               </div>
 
-              <p class="leading-8 text-gray-400">
-                One of three iOS engineers on a 15–20 person team, leading technical direction and solution design for client-facing mobile products. Shipped Supra Human to the App Store and work closely with clients on scoping, planning, and delivery.
-              </p>
+              <ul class="space-y-3 leading-7 text-gray-300">
+                <li class="exp-point">Lead iOS within a 15–20 person cross-functional delivery team, owning architecture and technical direction for client apps.</li>
+                <li class="exp-point">Delivered Supra Human, a fitness training app, from architecture to App Store launch.</li>
+                <li class="exp-point">Work with clients on requirements, RFP analysis, scoping, estimates, and technical proposals before development begins.</li>
+                <li class="exp-point">Run code reviews and mentor engineers to keep standards consistent across the team.</li>
+                <li class="exp-point">Set up CI/CD with Xcode Cloud to automate builds and App Store releases.</li>
+                <li class="exp-point">Use Claude for AI-assisted development to speed up delivery across the iOS workflow.</li>
+              </ul>
             </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
+            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
@@ -814,17 +1024,20 @@
                   </p>
                 </div>
 
-                <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                  2023 – 2024
-                </span>
+                <div class="flex flex-col gap-2 md:items-end">
+                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Aug 2023 – Nov 2024</span>
+                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Remote · Hyderabad</span>
+                </div>
               </div>
 
-              <p class="leading-8 text-gray-400">
-                Contributed to the Atomic Habits ecosystem across iPhone, Apple Watch, and Widgets. Worked on feature development, platform enhancements, and long-term product maintainability while helping shape experiences used by a global audience.
-              </p>
+              <ul class="space-y-3 leading-7 text-gray-300">
+                <li class="exp-point">Built features for Atoms, the official Atomic Habits app, with 50K+ users and a 4.8-star average across 850+ App Store ratings.</li>
+                <li class="exp-point">Launched the Apple Watch app and 4+ iOS and watchOS widgets built with WidgetKit.</li>
+                <li class="exp-point">Improved code quality and development workflows with a focus on Clean Architecture.</li>
+              </ul>
             </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
+            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
@@ -841,17 +1054,21 @@
                   </p>
                 </div>
 
-                <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                  2022 – 2023
-                </span>
+                <div class="flex flex-col gap-2 md:items-end">
+                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Oct 2022 – Aug 2023</span>
+                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Gurugram</span>
+                </div>
               </div>
 
-              <p class="leading-8 text-gray-400">
-                Worked within one of the world’s largest travel platforms, contributing to critical booking experiences and platform improvements. Focused on application performance, engineering quality, and creating seamless customer journeys across the booking flow.
-              </p>
+              <ul class="space-y-3 leading-7 text-gray-300">
+                <li class="exp-point">Developed flight booking features for the Expedia iOS app, used by millions of travelers.</li>
+                <li class="exp-point">Built and enhanced the seat selection and baggage selection experiences.</li>
+                <li class="exp-point">Improved performance and stability by profiling with Instruments, refactoring, and fixing memory leaks and retain cycles.</li>
+                <li class="exp-point">Worked with product, design, and QA in an Agile team to ship features to production.</li>
+              </ul>
             </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
+            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
@@ -868,17 +1085,21 @@
                   </p>
                 </div>
 
-                <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                  2019 – 2022
-                </span>
+                <div class="flex flex-col gap-2 md:items-end">
+                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Mar 2019 – Sep 2022</span>
+                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Hyderabad</span>
+                </div>
               </div>
 
-              <p class="leading-8 text-gray-400">
-                Delivered mobile solutions across multiple industries while collaborating with global clients, product teams, and stakeholders. Gained extensive experience translating business requirements into polished, production-ready applications from concept to release.
-              </p>
+              <ul class="space-y-3 leading-7 text-gray-300">
+                <li class="exp-point">Delivered 7+ client iOS apps across fintech, mobility, government, audio, and energy.</li>
+                <li class="exp-point">Led iOS development across client projects through to production release.</li>
+                <li class="exp-point">Worked directly with clients to gather requirements and deliver projects on schedule.</li>
+                <li class="exp-point">Improved scalability by introducing better architecture and reusable components.</li>
+              </ul>
             </article>
 
-            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
+            <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 md:p-8 text-left shadow-2xl shadow-black/25 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-black/40 md:ml-14">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <span class="absolute -left-[4.65rem] top-8 hidden h-5 w-5 rounded-full border border-zinc-500 bg-black transition group-hover:border-zinc-300 md:block"><span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-600 transition group-hover:bg-zinc-300"></span></span>
@@ -895,14 +1116,18 @@
                   </p>
                 </div>
 
-                <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                  2017 – 2019
-                </span>
+                <div class="flex flex-col gap-2 md:items-end">
+                  <span class="w-fit rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400">Mar 2017 – Feb 2019</span>
+                  <span class="inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Pune</span>
+                </div>
               </div>
 
-              <p class="leading-8 text-gray-400">
-                Started my professional iOS journey by developing native applications, integrating backend services, and contributing to feature-rich products. This phase laid the foundation for my engineering mindset, problem-solving approach, and passion for mobile development.
-              </p>
+              <ul class="space-y-3 leading-7 text-gray-300">
+                <li class="exp-point">Built multiple iOS apps from scratch using Swift and UIKit, including CurbTown, a last-mile delivery platform.</li>
+                <li class="exp-point">Led feature modules and built custom map navigation with MapKit and Core Location.</li>
+                <li class="exp-point">Integrated APIs in collaboration with backend teams.</li>
+                <li class="exp-point">Introduced Appium for iOS test automation and trained the QA team to use it.</li>
+              </ul>
             </article>
           </div>
         </div>
