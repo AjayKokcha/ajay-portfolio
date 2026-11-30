@@ -693,98 +693,6 @@
       .exp-entry.is-current .exp-node::after { animation: none; }
     }
 
-    /* Education path */
-    .edu-path {
-      position: relative;
-      display: grid;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 3rem;
-    }
-
-    .edu-step {
-      position: relative;
-      padding-left: 2.5rem;
-    }
-
-    /* vertical line on small screens */
-    .edu-step::before {
-      content: "";
-      position: absolute;
-      left: 0.42rem;
-      top: 1.2rem;
-      bottom: -3rem;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .edu-step.edu-next::before {
-      display: none;
-    }
-
-    .edu-node {
-      position: absolute;
-      left: 0;
-      top: 0.45rem;
-      height: 0.85rem;
-      width: 0.85rem;
-      border-radius: 9999px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      background: #000;
-    }
-
-    .edu-next .edu-node {
-      border-color: #67e8f9;
-      background: #67e8f9;
-      box-shadow: 0 0 0 5px rgba(103, 232, 249, 0.15), 0 0 20px rgba(34, 211, 238, 0.6);
-    }
-
-    @media (min-width: 1024px) {
-      .edu-path {
-        grid-template-columns: 1fr 1fr 0.8fr;
-        gap: 3.5rem;
-      }
-
-      /* horizontal line across the top */
-      .edu-path::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0.42rem;
-        height: 1px;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16) 70%, #67e8f9);
-      }
-
-      .edu-step {
-        padding-left: 0;
-        padding-top: 2.5rem;
-      }
-
-      .edu-step::before {
-        display: none;
-      }
-
-      .edu-node {
-        top: 0;
-      }
-    }
-
-    .edu-years {
-      font-size: 1.75rem;
-      font-weight: 700;
-      line-height: 1.1;
-      color: rgb(161, 161, 170);
-    }
-
-    .edu-next .edu-years {
-      background: linear-gradient(90deg, #ffffff, #67e8f9 60%, #a78bfa);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
     .edu-link {
       display: inline-flex;
       align-items: center;
@@ -1532,6 +1440,218 @@
 
     @media (prefers-reduced-motion: reduce) {
       .typing i, .chat.is-scripted [data-step].is-shown { animation: none; }
+    }
+
+    /* Education: boarding pass */
+    .bp-sky {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+
+    .bp {
+      position: relative;
+      display: grid;
+      max-width: 64rem;
+      margin: 0 auto;
+      filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.6));
+    }
+
+    @media (min-width: 1024px) {
+      .bp { grid-template-columns: 1fr 17rem; }
+    }
+
+    .bp-main, .bp-stub {
+      position: relative;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.14), transparent 45%),
+        linear-gradient(160deg, #15171d, #0d0e12);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .bp-main {
+      border-radius: 1.5rem 1.5rem 0 0;
+      border-bottom-style: dashed;
+      padding: 1.5rem;
+    }
+
+    .bp-stub {
+      border-radius: 0 0 1.5rem 1.5rem;
+      border-top: 0;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.16), transparent 50%),
+        linear-gradient(160deg, #17181e, #0e0f13);
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .bp-main { padding: 2rem 2.25rem; }
+      .bp-stub { padding: 2rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .bp-main {
+        border-radius: 1.5rem 0 0 1.5rem;
+        border-bottom-style: solid;
+        border-right: 2px dashed rgba(255, 255, 255, 0.14);
+      }
+
+      .bp-stub {
+        display: flex;
+        flex-direction: column;
+        border-radius: 0 1.5rem 1.5rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        border-left: 0;
+      }
+
+      /* perforation notches */
+      .bp-stub::before, .bp-stub::after {
+        content: "";
+        position: absolute;
+        left: -0.85rem;
+        height: 1.6rem;
+        width: 1.6rem;
+        border-radius: 9999px;
+        background: #000;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      .bp-stub::before { top: -0.85rem; }
+      .bp-stub::after { bottom: -0.85rem; }
+    }
+
+    .bp-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #67e8f9;
+    }
+
+    .bp-route {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .bp-code {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+
+    @media (min-width: 768px) {
+      .bp-code { font-size: 4rem; }
+    }
+
+    .bp-path {
+      position: relative;
+      height: 2rem;
+    }
+
+    .bp-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 2px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .bp-plane {
+      position: absolute;
+      top: 50%;
+      left: calc(100% - 2.25rem);
+      display: flex;
+      height: 2.25rem;
+      width: 2.25rem;
+      transform: translateY(-50%);
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: #000;
+      box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.4), 0 0 24px rgba(34, 211, 238, 0.45);
+      color: #67e8f9;
+    }
+
+    .bp.is-flying .bp-plane {
+      animation: bpFly 2.2s cubic-bezier(0.45, 0, 0.2, 1) both;
+    }
+
+    @keyframes bpFly {
+      from { left: 0; }
+      to { left: calc(100% - 2.25rem); }
+    }
+
+    .bp-legs {
+      display: grid;
+      gap: 0;
+      list-style: none;
+      margin-top: 1.75rem;
+      padding: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .bp-leg {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      padding: 1.25rem 0;
+    }
+
+    .bp-leg + .bp-leg { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+
+    @media (min-width: 768px) {
+      .bp-leg {
+        grid-template-columns: 4.5rem 1fr auto;
+        align-items: start;
+        gap: 1.25rem;
+      }
+    }
+
+    .bp-leg-no {
+      width: fit-content;
+      border-radius: 9999px;
+      border: 1px solid rgba(103, 232, 249, 0.3);
+      background: rgba(34, 211, 238, 0.08);
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      color: #a5f3fc;
+    }
+
+    .bp-leg-meta {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+      .bp-leg-meta { align-items: flex-end; text-align: right; }
+    }
+
+    .bp-barcode {
+      display: block;
+      height: 3rem;
+      margin-top: 1.5rem;
+      border-radius: 0.3rem;
+      background: repeating-linear-gradient(90deg,
+        rgba(255, 255, 255, 0.85) 0 2px, transparent 2px 4px,
+        rgba(255, 255, 255, 0.85) 4px 5px, transparent 5px 8px,
+        rgba(255, 255, 255, 0.85) 8px 11px, transparent 11px 13px,
+        rgba(255, 255, 255, 0.85) 13px 14px, transparent 14px 17px);
+      opacity: 0.55;
+    }
+
+    @media (min-width: 1024px) {
+      .bp-barcode { margin-top: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bp.is-flying .bp-plane { animation: none; }
     }
   </style>
 </head>
@@ -2479,40 +2599,81 @@
 
     <!-- EDUCATION SECTION -->
     <section id="education" class="relative overflow-hidden border-t border-white/5 bg-black px-6 py-24 md:py-28">
+      <div class="bp-sky pointer-events-none absolute inset-0"></div>
+      <div class="pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl"></div>
+
       <div class="relative mx-auto max-w-6xl">
-        <h2 class="mb-16 text-center text-4xl font-bold md:text-5xl">
-          Education
-        </h2>
+        <div class="mb-14 text-center">
+          <h2 class="mb-5 text-4xl font-bold md:text-5xl">
+            Education
+          </h2>
+          <p class="mx-auto max-w-2xl text-lg leading-8 text-gray-400">
+            The trip that got me to iOS.
+          </p>
+        </div>
 
-        <ol class="edu-path">
-          <li class="edu-step">
-            <span class="edu-node" aria-hidden="true"></span>
-            <p class="edu-years font-display">2012 – 16</p>
-            <p class="mt-1 text-sm text-zinc-500">Jul 2012 – May 2016</p>
-            <h3 class="mt-5 font-display text-2xl font-bold leading-snug text-white md:text-[1.7rem]">Bachelor of Technology in Computer Science</h3>
-            <p class="mt-3 text-zinc-300">Arya Institute of Engineering and Technology</p>
-            <p class="mt-1 text-sm text-zinc-500">Rajasthan Technical University (RTU)</p>
-            <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Jaipur, India</p>
-          </li>
+        <article class="bp" id="boarding-pass" aria-label="Education: from Jaipur to Pune, then a first iOS role">
+          <!-- Main ticket -->
+          <div class="bp-main">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="bp-label">Boarding pass</p>
+              <p class="text-sm text-zinc-500">Passenger <span class="ml-1 font-medium text-zinc-200">Ajay Kokcha</span></p>
+            </div>
 
-          <li class="edu-step">
-            <span class="edu-node" aria-hidden="true"></span>
-            <p class="edu-years font-display">2016 – 17</p>
-            <p class="mt-1 text-sm text-zinc-500">Aug 2016 – Feb 2017</p>
-            <h3 class="mt-5 font-display text-2xl font-bold leading-snug text-white md:text-[1.7rem]">Post Graduate Diploma in Mobile Computing</h3>
-            <p class="mt-3 text-zinc-300">Sunbeam Institute of Information Technology</p>
-            <p class="mt-1 text-sm text-zinc-500">CDAC (PG-DMC)</p>
-            <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-zinc-500"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C12 21 19 14.9 19 9.5C19 5.4 15.9 2.5 12 2.5C8.1 2.5 5 5.4 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Pune, India</p>
-          </li>
+            <div class="bp-route">
+              <div>
+                <p class="bp-code font-display">JAI</p>
+                <p class="text-sm text-zinc-400">Jaipur · 2012</p>
+              </div>
+              <div class="bp-path" aria-hidden="true">
+                <span class="bp-line"></span>
+                <span class="bp-plane"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5V13.8L13.5 9.2V4.2C13.5 3.4 12.8 2.7 12 2.7C11.2 2.7 10.5 3.4 10.5 4.2V9.2L3 13.8V15.5L10.5 13.2V18.1L8.5 19.6V21L12 20L15.5 21V19.6L13.5 18.1V13.2L21 15.5Z" transform="rotate(90 12 12)"/></svg></span>
+              </div>
+              <div class="text-right">
+                <p class="bp-code font-display">PNQ</p>
+                <p class="text-sm text-zinc-400">Pune · 2017</p>
+              </div>
+            </div>
 
-          <li class="edu-step edu-next">
-            <span class="edu-node" aria-hidden="true"></span>
-            <p class="edu-years font-display">2017</p>
-            <p class="mt-1 text-sm text-zinc-500">Mar 2017</p>
-            <p class="mt-5 text-lg leading-8 text-zinc-300">Straight from the diploma into my first iOS role at Relfor Labs.</p>
-            <a href="#experience" class="edu-link mt-4">See my experience <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </li>
-        </ol>
+            <ol class="bp-legs">
+                <li class="bp-leg">
+                  <span class="bp-leg-no">Leg 1</span>
+                  <div class="min-w-0">
+                    <h3 class="font-display text-xl font-bold leading-snug text-white md:text-2xl">Bachelor of Technology in Computer Science</h3>
+                    <p class="mt-1.5 text-zinc-300">Arya Institute of Engineering and Technology</p>
+                    <p class="text-sm text-zinc-500">Rajasthan Technical University (RTU)</p>
+                  </div>
+                  <div class="bp-leg-meta">
+                    <span class="text-zinc-300">Jul 2012 – May 2016</span>
+                    <span class="text-zinc-500">Jaipur</span>
+                  </div>
+                </li>
+                <li class="bp-leg">
+                  <span class="bp-leg-no">Leg 2</span>
+                  <div class="min-w-0">
+                    <h3 class="font-display text-xl font-bold leading-snug text-white md:text-2xl">Post Graduate Diploma in Mobile Computing</h3>
+                    <p class="mt-1.5 text-zinc-300">Sunbeam Institute of Information Technology</p>
+                    <p class="text-sm text-zinc-500">CDAC (PG-DMC)</p>
+                  </div>
+                  <div class="bp-leg-meta">
+                    <span class="text-zinc-300">Aug 2016 – Feb 2017</span>
+                    <span class="text-zinc-500">Pune</span>
+                  </div>
+                </li>
+            </ol>
+          </div>
+
+          <!-- Stub -->
+          <div class="bp-stub">
+            <p class="bp-label">Next stop</p>
+            <p class="mt-3 font-display text-2xl font-bold leading-tight text-white">First iOS role</p>
+            <p class="mt-1 text-zinc-300">Relfor Labs · Mar 2017</p>
+            <p class="mt-4 text-sm leading-6 text-zinc-400">Straight from the diploma into building iOS apps.</p>
+            <span class="bp-barcode" aria-hidden="true"></span>
+            <a href="#experience" class="edu-link mt-5">See my experience <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -2833,6 +2994,19 @@
         addBubble('Opening your email app so this reaches me directly ✉️', 'from-ajay');
         window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       });
+    })();
+
+    // Education: fly the plane once when the boarding pass comes into view
+    (() => {
+      const pass = document.getElementById('boarding-pass');
+      if (!pass) return;
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          pass.classList.add('is-flying');
+        }
+      }, { threshold: 0.4 });
+      observer.observe(pass);
     })();
   </script>
 </body>
