@@ -1296,6 +1296,243 @@
     @media (prefers-reduced-motion: reduce) {
       .x-line, .p-row { animation: none; }
     }
+
+    /* Contact: direct links */
+    .contact-links { display: grid; gap: 0.65rem; list-style: none; padding: 0; }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(24, 24, 27, 0.55);
+      padding: 0.75rem 0.9rem;
+      transition: border-color 200ms ease, background-color 200ms ease;
+    }
+
+    a.contact-row:hover, .contact-row:has(a:hover) {
+      border-color: rgba(103, 232, 249, 0.3);
+      background: rgba(24, 24, 27, 0.9);
+    }
+
+    a.contact-row:focus-visible, .contact-main:focus-visible, .contact-copy:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 2px;
+    }
+
+    .contact-icon {
+      display: flex;
+      height: 2.5rem;
+      width: 2.5rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(var(--accent), 0.35);
+      background: rgba(var(--accent), 0.10);
+      color: rgb(var(--accent));
+    }
+
+    .contact-main { display: flex; min-width: 0; flex: 1; flex-direction: column; border-radius: 0.4rem; }
+    .contact-kind { font-size: 0.75rem; color: rgb(113, 113, 122); }
+    .contact-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: #fff; }
+    .contact-go { color: rgb(113, 113, 122); transition: color 200ms ease, transform 200ms ease; }
+    a.contact-row:hover .contact-go { color: #a5f3fc; transform: translateX(2px); }
+
+    .contact-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      color: rgb(212, 212, 216);
+      transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+    }
+
+    .contact-copy:hover { border-color: rgba(103, 232, 249, 0.45); color: #fff; }
+    .contact-copy.is-copied { border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.12); color: #a7f3d0; }
+
+    /* Contact: chat */
+    .chat {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: linear-gradient(180deg, #101217, #0b0c10);
+      box-shadow: 0 50px 120px rgba(0, 0, 0, 0.55), 0 0 80px rgba(34, 211, 238, 0.08);
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.9rem 1.1rem;
+    }
+
+    .chat-avatar {
+      display: flex;
+      height: 2.6rem;
+      width: 2.6rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 20%, rgba(34, 211, 238, 0.45), transparent 60%), #000;
+      box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.35);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #a5f3fc;
+    }
+
+    .chat-online {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: rgb(161, 161, 170);
+    }
+
+    .chat-online i { height: 0.5rem; width: 0.5rem; border-radius: 9999px; background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.8); }
+
+    .chat-log {
+      display: flex;
+      min-height: 17rem;
+      max-height: 24rem;
+      flex-direction: column;
+      gap: 0.45rem;
+      overflow-y: auto;
+      padding: 1rem 1.1rem 0.5rem;
+    }
+
+    .chat-day { align-self: center; margin-bottom: 0.4rem; font-size: 0.7rem; color: rgb(113, 113, 122); }
+
+    .bubble {
+      max-width: 82%;
+      border-radius: 1.2rem;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .from-ajay {
+      align-self: flex-start;
+      border-bottom-left-radius: 0.35rem;
+      background: #26272d;
+      color: #f4f4f5;
+    }
+
+    .from-you {
+      align-self: flex-end;
+      border-bottom-right-radius: 0.35rem;
+      background: linear-gradient(180deg, #2f8cff, #0a6cf0);
+      color: #fff;
+    }
+
+    .typing {
+      display: none;
+      align-self: flex-start;
+      gap: 0.3rem;
+      border-radius: 1.2rem;
+      border-bottom-left-radius: 0.35rem;
+      background: #26272d;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .typing i { height: 0.45rem; width: 0.45rem; border-radius: 9999px; background: #8e8e93; animation: typingDot 1s ease-in-out infinite; }
+    .typing i:nth-child(2) { animation-delay: 0.15s; }
+    .typing i:nth-child(3) { animation-delay: 0.3s; }
+    .typing.is-on { display: inline-flex; }
+
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    /* only hidden once JavaScript is ready to reveal them */
+    .chat.is-scripted [data-step] { display: none; }
+    .chat.is-scripted [data-step].is-shown { display: block; animation: bubbleIn 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+    .chat.is-scripted .chat-replies[data-step] { display: flex; visibility: hidden; opacity: 0; transition: opacity 300ms ease; }
+    .chat.is-scripted .chat-replies[data-step].is-shown { visibility: visible; opacity: 1; animation: none; }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .chat-replies {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      padding: 0.5rem 1.1rem 0.75rem;
+    }
+
+    .chat-chip {
+      border-radius: 9999px;
+      border: 1px solid rgba(47, 140, 255, 0.55);
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+      color: #93c5fd;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .chat-chip:hover { background: rgba(47, 140, 255, 0.15); color: #fff; }
+    .chat-chip:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+    .chat-compose {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .chat-compose input {
+      min-width: 0;
+      flex: 1;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      padding: 0.55rem 1rem;
+      font-size: 0.95rem;
+      color: #fff;
+      outline: none;
+      transition: border-color 200ms ease;
+    }
+
+    .chat-compose input::placeholder { color: rgb(113, 113, 122); }
+    .chat-compose input:focus { border-color: rgba(47, 140, 255, 0.7); }
+
+    .chat-send {
+      display: flex;
+      height: 2.2rem;
+      width: 2.2rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: #0a6cf0;
+      color: #fff;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .chat-send:disabled { opacity: 0.35; cursor: default; }
+    .chat-send:not(:disabled):hover { transform: scale(1.06); }
+    .chat-send:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+    .chat-note { padding: 0 1.1rem 0.9rem; font-size: 0.72rem; color: rgb(113, 113, 122); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing i, .chat.is-scripted [data-step].is-shown { animation: none; }
+    }
   </style>
 </head>
 
@@ -2280,135 +2517,120 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="relative overflow-hidden border-t border-white/5 bg-zinc-950 px-6 py-28">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/10"></div>
-      <div class="pointer-events-none absolute left-1/2 -top-24 h-96 w-[36rem] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl"></div>
+    <section id="contact" class="relative overflow-hidden border-t border-white/5 bg-zinc-950 px-6 py-24 md:py-28">
+      <div class="pointer-events-none absolute left-1/2 -top-24 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-32 right-0 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
 
-      <div class="relative z-10 mx-auto max-w-6xl">
-        <div class="mx-auto mb-14 max-w-3xl text-center">
-          <p class="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-zinc-500">
-            Let’s Connect
-          </p>
-
-          <h2 class="mb-6 text-4xl font-bold leading-tight md:text-6xl">
+      <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <!-- Left: invitation + direct links -->
+        <div class="text-center lg:text-left">
+          <p class="mb-4 text-sm font-medium text-cyan-200/80">Let’s Connect</p>
+          <h2 class="font-display text-4xl font-bold leading-[1.1] md:text-5xl">
             Great products start with great conversations
           </h2>
+          <p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-gray-400 lg:mx-0">
+            A new role, an app idea, or just a quick hello. Send me a message right here, or reach me directly.
+          </p>
 
-          <p class="text-lg leading-8 text-gray-400">
-            Whether it’s a new opportunity, an ambitious product idea, AI innovation, mobile engineering, or just an idea worth talking through, I’m always happy to connect, learn, and exchange perspectives. Even if it's just a quick hello, I'd love to hear from you.
+          <ul class="contact-links mx-auto mt-10 max-w-md text-left lg:mx-0">
+            <li>
+              <div class="contact-row">
+                <span class="contact-icon" style="--accent: 103, 232, 249;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <a href="mailto:ajaykokcha@gmail.com" class="contact-main">
+                  <span class="contact-kind">Email</span>
+                  <span class="contact-value">ajaykokcha@gmail.com</span>
+                </a>
+                <button type="button" class="contact-copy" id="copy-email" data-email="ajaykokcha@gmail.com" aria-label="Copy email address">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M5 15V6C5 4.9 5.9 4 7 4H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/ajay-kokcha-7bb12386/" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <span class="contact-icon" style="--accent: 56, 189, 248;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21C4 16.6 7.6 14 12 14C16.4 14 20 16.6 20 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="contact-main">
+                  <span class="contact-kind">LinkedIn</span>
+                  <span class="contact-value">Ajay Kokcha</span>
+                </span>
+                <span class="contact-go"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/AjayKokcha" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <span class="contact-icon" style="--accent: 167, 139, 250;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7L3 12L8 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7L21 12L16 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 5L10.5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="contact-main">
+                  <span class="contact-kind">GitHub</span>
+                  <span class="contact-value">@AjayKokcha</span>
+                </span>
+                <span class="contact-go"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <span class="contact-icon" style="--accent: 52, 211, 153;">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H14L19 8V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13H15M9 17H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="contact-main">
+                  <span class="contact-kind">Resume</span>
+                  <span class="contact-value">Download PDF</span>
+                </span>
+                <span class="contact-go">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 11L12 16L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+
+          <p class="mt-6 inline-flex items-center gap-2 text-sm text-zinc-500">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Hyderabad, India · IST (UTC+5:30)
           </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <a
-            href="mailto:ajaykokcha@gmail.com"
-            class="group rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-left shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-zinc-500 hover:bg-zinc-900/90"
-          >
-            <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-zinc-500">
-              Email
-            </p>
+        <!-- Right: chat -->
+        <div class="chat" id="chat">
+          <div class="chat-head">
+            <span class="chat-avatar" aria-hidden="true">AK</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-white">Ajay Kokcha</p>
+              <p class="text-xs text-zinc-400">Lead Engineer, iOS</p>
+            </div>
+            <span class="chat-online"><i></i>Online</span>
+          </div>
 
-            <h3 class="mb-2 text-xl font-semibold text-white">
-              Say hello
-            </h3>
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation with Ajay">
+            <p class="chat-day">Today</p>
+            <div class="bubble from-ajay" data-step="1">Hey 👋 thanks for scrolling all the way down.</div>
+            <div class="bubble from-ajay" data-step="2">Whether it’s an iOS role, an app idea, or just a quick hello, I’d love to hear from you.</div>
+            <div class="bubble from-ajay" data-step="3">Pick one below or write your own. It’ll go straight to my inbox.</div>
+            <div class="typing" id="chat-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
 
-            <p class="text-sm leading-6 text-gray-400">
-              Reach out directly for opportunities, collaborations, or product discussions.
-            </p>
+          <div class="chat-replies" id="chat-replies" data-step="4">
+            <button type="button" class="chat-chip" data-text="Hi Ajay, I'd like to talk to you about a role.">💼 A role for you</button>
+            <button type="button" class="chat-chip" data-text="Hi Ajay, I have an app idea I'd love to discuss.">💡 An app idea</button>
+            <button type="button" class="chat-chip" data-text="Hi Ajay, just saying hello!">👋 Just saying hi</button>
+          </div>
 
-            <span class="mt-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition group-hover:text-white">
-              ajaykokcha@gmail.com
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                <path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/ajay-kokcha-7bb12386/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-left shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-zinc-500 hover:bg-zinc-900/90"
-          >
-            <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-zinc-500">
-              LinkedIn
-            </p>
-
-            <h3 class="mb-2 text-xl font-semibold text-white">
-              Professional profile
-            </h3>
-
-            <p class="text-sm leading-6 text-gray-400">
-              Connect with me for professional updates, networking, and career conversations.
-            </p>
-
-            <span class="mt-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition group-hover:text-white">
-              View LinkedIn
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                <path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
-
-          <a
-            href="https://github.com/AjayKokcha"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-left shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-zinc-500 hover:bg-zinc-900/90"
-          >
-            <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-zinc-500">
-              GitHub
-            </p>
-
-            <h3 class="mb-2 text-xl font-semibold text-white">
-              Code & projects
-            </h3>
-
-            <p class="text-sm leading-6 text-gray-400">
-              Explore repositories, experiments, and technical work as I continue building.
-            </p>
-
-            <span class="mt-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition group-hover:text-white">
-              View GitHub
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                <path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
-
-          <a
-            href="./resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group rounded-2xl border border-zinc-800 bg-white p-6 text-left text-black shadow-2xl shadow-white/5 transition duration-300 hover:-translate-y-1 hover:bg-zinc-200"
-          >
-            <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-zinc-500">
-              Resume
-            </p>
-
-            <h3 class="mb-2 text-xl font-semibold">
-              Download profile
-            </h3>
-
-            <p class="text-sm leading-6 text-zinc-600">
-              View my resume for detailed experience, skills, education, and professional background.
-            </p>
-
-            <span class="mt-6 inline-flex items-center gap-2 text-sm text-zinc-700 transition group-hover:text-black">
-              Download Resume
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 4V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                <path d="M7 11L12 16L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M5 20H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </span>
-          </a>
+          <form class="chat-compose" id="chat-form" action="mailto:ajaykokcha@gmail.com" method="get">
+            <label for="chat-input" class="sr-only">Your message to Ajay</label>
+            <input id="chat-input" name="body" type="text" autocomplete="off" placeholder="Message" />
+            <button type="submit" class="chat-send" id="chat-send" aria-label="Send message by email" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+          <p class="chat-note">Sending opens your email app with the message ready to go.</p>
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- FOOTER -->
@@ -2514,6 +2736,102 @@
             event.preventDefault(); select(tabs[tabs.length - 1], true);
           }
         });
+      });
+    })();
+
+    // Contact: copy email
+    (() => {
+      const btn = document.getElementById('copy-email');
+      if (!btn) return;
+      const label = btn.querySelector('.copy-label');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.email);
+          btn.classList.add('is-copied');
+          label.textContent = 'Copied';
+          setTimeout(() => { btn.classList.remove('is-copied'); label.textContent = 'Copy'; }, 1800);
+        } catch (error) {
+          window.location.href = `mailto:${btn.dataset.email}`;
+        }
+      });
+    })();
+
+    // Contact: chat that plays once in view and sends by email
+    (() => {
+      const chat = document.getElementById('chat');
+      if (!chat) return;
+      const log = document.getElementById('chat-log');
+      const typing = document.getElementById('chat-typing');
+      const steps = [...chat.querySelectorAll('[data-step]')].sort((a, b) => a.dataset.step - b.dataset.step);
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const send = document.getElementById('chat-send');
+      const email = 'ajaykokcha@gmail.com';
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const scrollDown = () => { log.scrollTop = log.scrollHeight; };
+
+      chat.classList.add('is-scripted');
+
+      const play = async () => {
+        for (const step of steps) {
+          if (!reduce && step.classList.contains('bubble')) {
+            log.appendChild(typing);
+            typing.classList.add('is-on');
+            scrollDown();
+            await wait(step.dataset.step === '1' ? 700 : 1000);
+            typing.classList.remove('is-on');
+          }
+          step.classList.add('is-shown');
+          scrollDown();
+          if (!reduce) await wait(250);
+        }
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          play();
+        }
+      }, { threshold: 0.35 });
+      observer.observe(chat);
+
+      const addBubble = (text, cls) => {
+        const bubble = document.createElement('div');
+        bubble.className = `bubble ${cls}`;
+        bubble.textContent = text;
+        log.insertBefore(bubble, typing);
+        scrollDown();
+      };
+
+      input.addEventListener('input', () => { send.disabled = !input.value.trim(); });
+
+      chat.querySelectorAll('.chat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          input.value = chip.dataset.text;
+          send.disabled = false;
+          input.focus();
+        });
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        addBubble(text, 'from-you');
+        input.value = '';
+        send.disabled = true;
+        const subject = encodeURIComponent('Hello from ajaykokcha.com');
+        const body = encodeURIComponent(text);
+        if (!reduce) {
+          log.appendChild(typing);
+          typing.classList.add('is-on');
+          scrollDown();
+          await wait(700);
+          typing.classList.remove('is-on');
+        }
+        addBubble('Opening your email app so this reaches me directly ✉️', 'from-ajay');
+        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       });
     })();
   </script>
