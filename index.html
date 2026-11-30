@@ -519,9 +519,11 @@
       border-left: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    @media (max-width: 1023px) {
-      .about-fact:nth-child(3) { border-left: 0; }
-      .about-fact:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    @media (max-width: 639px) {
+      .about-fact + .about-fact {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
     }
   </style>
 </head>
@@ -644,7 +646,7 @@
           </p>
 
           <p class="mx-auto mt-5 max-w-xl text-lg leading-8 text-zinc-400 lg:mx-0">
-            9+ years building and shipping iOS apps in Swift and SwiftUI. I own delivery end to end, from client scoping and architecture to App Store release, and bring AI-assisted development into everyday mobile work.
+            I design, build, and ship iOS apps in Swift and SwiftUI. I own delivery end to end, from client scoping and architecture to App Store release, and bring AI-assisted development into everyday mobile work.
           </p>
 
           <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
@@ -674,9 +676,8 @@
               </div>
 
               <div class="phone-widget mt-5 rounded-[1.4rem] p-4">
-                <p class="text-xs font-medium text-cyan-200/80">Building iOS apps since 2017</p>
+                <p class="text-xs font-medium text-cyan-200/80">Building iOS apps for</p>
                 <p class="mt-1 font-display text-3xl font-bold text-white">9+ years</p>
-                <p class="mt-1 text-xs text-zinc-400">10+ apps across 7 industries</p>
               </div>
 
               <ul class="mt-5 grid grid-cols-4 gap-x-3 gap-y-4">
@@ -732,7 +733,7 @@
           <!-- Story -->
           <div>
             <p class="about-lead font-display text-2xl font-semibold leading-snug text-white md:text-[1.85rem] md:leading-[1.35]">
-              I've been building iOS apps since 2017, and the part I enjoy most is the whole journey: sitting with a client to work out what they really need, shaping the architecture, and watching the app go live on the App Store.
+              What I enjoy most about building iOS apps is the whole journey: sitting with a client to work out what they really need, shaping the architecture, and watching the app go live on the App Store.
             </p>
 
             <p class="mt-7 max-w-[62ch] text-lg leading-8 text-zinc-400">
@@ -803,22 +804,18 @@
         </div>
 
         <!-- Proof points -->
-        <dl class="about-facts mt-16 grid grid-cols-2 overflow-hidden rounded-3xl lg:grid-cols-4">
+        <dl class="about-facts mt-16 grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-3">
           <div class="about-fact">
             <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">apps shipped to the App Store</dt>
-            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">10+</dd>
+            <dd class="order-1 font-display text-4xl font-bold text-white md:text-5xl">10+</dd>
           </div>
           <div class="about-fact">
-            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">travelers using the Expedia booking flows I built</dt>
-            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">Millions</dd>
+            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">users on Hay House Unlimited Audio, an app I built from scratch</dt>
+            <dd class="order-1 font-display text-4xl font-bold text-white md:text-5xl">50K+</dd>
           </div>
           <div class="about-fact">
-            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">App Store rating for Atoms, across 850+ reviews</dt>
-            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">4.8<span class="ml-1 align-[0.18em] text-[0.6em] text-cyan-300" aria-label="stars">★</span></dd>
-          </div>
-          <div class="about-fact">
-            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">person team where I lead iOS today</dt>
-            <dd class="order-1 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">15–20</dd>
+            <dt class="order-2 mt-2 text-sm leading-6 text-zinc-400">App Store rating for Hay House, from 8.6K ratings</dt>
+            <dd class="order-1 font-display text-4xl font-bold text-white md:text-5xl">4.9<span class="ml-1 align-[0.18em] text-[0.6em] text-cyan-300" aria-label="stars">★</span></dd>
           </div>
         </dl>
       </div>
@@ -853,7 +850,7 @@
             </div>
 
             <p class="mb-6 leading-7 text-zinc-300">
-              I lead iOS within a 15–20 person delivery team, run code reviews, mentor engineers, and work with clients from the first RFP to the App Store release.
+              I lead iOS on a cross-functional delivery team, run code reviews, mentor engineers, and work with clients from the first RFP to the App Store release.
             </p>
 
             <div class="flex flex-wrap gap-2">
@@ -881,7 +878,7 @@
             </div>
 
             <p class="mb-6 leading-7 text-zinc-300">
-              Native apps in Swift and SwiftUI across iPhone, Apple Watch, and widgets, with 10+ apps shipped to the App Store.
+              Native apps in Swift and SwiftUI across iPhone, Apple Watch, and widgets.
             </p>
 
             <div class="flex flex-wrap gap-2">
@@ -1408,7 +1405,7 @@
               <span class="rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-medium uppercase tracking-wider text-zinc-500">Subscriptions</span>
             </div>
             <p class="flex-grow text-base leading-7 text-gray-400">
-              Audio streaming platform for books, podcasts, learning content, and subscription-based media consumption.
+              Subscription audio streaming app for audiobooks, podcasts, and guided meditations. I built it from scratch.
             </p>
             <a href="https://apps.apple.com/us/app/empower-you-unlimited-audio/id1491157984" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-1 text-sm font-normal text-zinc-400 underline decoration-zinc-700 underline-offset-4 transition hover:text-white hover:decoration-zinc-300">
               App Store
