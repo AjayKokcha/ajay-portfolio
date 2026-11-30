@@ -9,12 +9,25 @@
   />
 
   <title> Ajay Kokcha | Portfolio</title>
+  <link rel="canonical" href="https://www.ajaykokcha.com/" />
+
+  <!-- Social previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.ajaykokcha.com/" />
+  <meta property="og:title" content="Ajay Kokcha | Lead iOS Engineer" />
+  <meta property="og:description" content="Lead engineer building iOS apps across travel, fintech, fitness, and media, with a growing focus on AI-powered products." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ajay Kokcha | Lead iOS Engineer" />
+  <meta name="twitter:description" content="Lead engineer building iOS apps across travel, fintech, fitness, and media, with a growing focus on AI-powered products." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='%2367e8f9'%3EAK%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS (config must load after the CDN script) -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -26,7 +39,6 @@
       }
     };
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .hero-name {
       background: linear-gradient(90deg, #ffffff 0%, #dbeafe 28%, #67e8f9 55%, #a78bfa 78%, #ffffff 100%);
@@ -590,19 +602,22 @@
               </div>
 
               <h3 class="text-2xl font-semibold text-white">
-                Current Exploration
+                Apple Frameworks &amp; Services
               </h3>
             </div>
 
             <div class="mb-5 flex flex-wrap gap-2">
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">AI-assisted Development</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Full-stack Engineering</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Developer Tooling</span>
-              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Automation</span>
+              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Swift Concurrency</span>
+              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">HealthKit</span>
+              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">AVFoundation</span>
+              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">MapKit</span>
+              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Core Location</span>
+              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">APNs</span>
+              <span class="rounded-full border border-zinc-700 bg-black px-3 py-1 text-sm font-semibold text-zinc-200">Firebase</span>
             </div>
 
             <p class="text-sm leading-6 text-gray-400">
-              Exploring AI workflows, full-stack tools, and automation for faster product development.
+              The platform APIs behind the health, audio, location, and notification features in apps I've shipped.
             </p>
           </article>
         </div>
@@ -623,6 +638,17 @@
         </div>
 
         <div class="mx-auto max-w-4xl divide-y divide-zinc-800 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70">
+          <div class="flex flex-col gap-1 bg-white/[0.03] px-6 py-5 md:flex-row md:items-center md:justify-between">
+            <span class="inline-flex items-center gap-3 font-semibold text-white">
+              <svg class="h-4 w-4 shrink-0 text-cyan-300" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="9" r="6" stroke="currentColor" stroke-width="2" />
+                <path d="M8.5 13.5L7 22L12 19L17 22L15.5 13.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+              Claude Certified Architect – Foundations
+            </span>
+            <span class="text-sm text-cyan-200/80">Anthropic · Certification</span>
+          </div>
+
           <a href="https://verify.skilljar.com/c/dfmvfxomst26" target="_blank" rel="noopener noreferrer" class="group flex flex-col gap-1 px-6 py-5 transition duration-200 hover:bg-white/[0.04] focus-visible:bg-white/[0.04] focus-visible:outline-none md:flex-row md:items-center md:justify-between">
             <span class="inline-flex items-center gap-3 font-medium text-white underline-offset-4 group-hover:underline">
               <svg class="h-4 w-4 shrink-0 text-zinc-500 transition group-hover:text-zinc-300" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -752,7 +778,7 @@
                   </h3>
 
                   <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Lead iOS Engineer
+                    Lead Engineer · iOS
                   </p>
                 </div>
 
@@ -762,7 +788,7 @@
               </div>
 
               <p class="leading-8 text-gray-400">
-                Driving technical direction and engineering excellence across client-facing mobile products. Focused on solution design, development leadership, team collaboration, and delivering reliable mobile experiences that align with business objectives.
+                One of three iOS engineers on a 15–20 person team, leading technical direction and solution design for client-facing mobile products. Shipped Supra Human to the App Store and work closely with clients on scoping, planning, and delivery.
               </p>
             </article>
 
@@ -833,7 +859,7 @@
                   </h3>
 
                   <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Software Engineer
+                    Associate Software Engineer → Software Engineer
                   </p>
                 </div>
 
@@ -860,7 +886,7 @@
                   </h3>
 
                   <p class="mt-2 text-lg font-medium text-zinc-400">
-                    Software Engineer
+                    Associate Software Engineer
                   </p>
                 </div>
 
@@ -887,7 +913,7 @@
           </h2>
 
           <p class="mx-auto max-w-3xl text-lg leading-8 text-gray-400">
-            Over the years, I've had the opportunity to contribute to products serving diverse user needs and business goals. These experiences have strengthened my technical expertise, broadened my product perspective, and reinforced the importance of building software that delivers meaningful value.
+            Over the years, I've had the opportunity to contribute to products serving diverse user needs and business goals. These experiences have strengthened my technical expertise, broadened my product perspective, and kept me focused on building software people genuinely enjoy using.
           </p>
         </div>
 
@@ -904,6 +930,13 @@
             <p class="flex-grow text-base leading-7 text-gray-400">
               Fitness training application focused on guided workouts, user engagement, and digital coaching experiences.
             </p>
+            <a href="https://apps.apple.com/us/app/id1569903470" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-1 text-sm font-normal text-zinc-400 underline decoration-zinc-700 underline-offset-4 transition hover:text-white hover:decoration-zinc-300">
+              App Store
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
           </article>
 
           <article class="product-card group relative flex min-h-[340px] h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 p-7 text-left shadow-2xl shadow-black/30 transition-all duration-500">
@@ -992,7 +1025,7 @@
 
           <article class="product-card group relative flex min-h-[340px] h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 p-7 text-left shadow-2xl shadow-black/30 transition-all duration-500">
             <h3 class="mb-4 text-2xl font-semibold tracking-tight text-white transition duration-300 group-hover:text-white">
-              Transcore Transportation Solutions
+              TransCore Transportation Solutions
             </h3>
             <div class="mb-5 flex flex-wrap gap-2">
               <span class="rounded-full border border-zinc-800 bg-black/40 px-3 py-1 text-xs font-medium uppercase tracking-wider text-zinc-500">Transportation</span>
@@ -1185,7 +1218,7 @@
           </h2>
 
           <p class="text-lg leading-8 text-gray-400">
-            Whether it’s a new opportunity, an ambitious product idea, AI innovation, mobile engineering, or simply an interesting conversation, I’m always happy to connect, learn, and exchange perspectives. Even if it's just a quick hello, I'd love to hear from you.
+            Whether it’s a new opportunity, an ambitious product idea, AI innovation, mobile engineering, or just an idea worth talking through, I’m always happy to connect, learn, and exchange perspectives. Even if it's just a quick hello, I'd love to hear from you.
           </p>
         </div>
 
@@ -1199,7 +1232,7 @@
             </p>
 
             <h3 class="mb-2 text-xl font-semibold text-white">
-              Start a conversation
+              Say hello
             </h3>
 
             <p class="text-sm leading-6 text-gray-400">
