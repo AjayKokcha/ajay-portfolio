@@ -76,7 +76,15 @@
     }
 
     .nav-shell {
-      background: rgba(0, 0, 0, 0.68);
+      background: transparent;
+      transition: background-color 300ms ease, box-shadow 300ms ease, padding 300ms ease;
+    }
+
+    .nav-shell.is-scrolled {
+      background: rgba(0, 0, 0, 0.72);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
     }
 
     .nav-shell::after {
@@ -85,7 +93,13 @@
       inset: auto 0 0 0;
       height: 1px;
       background: rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transition: opacity 300ms ease;
       pointer-events: none;
+    }
+
+    .nav-shell.is-scrolled::after {
+      opacity: 1;
     }
 
     .nav-brand-name {
@@ -163,8 +177,26 @@
       color: rgb(255 255 255);
     }
 
-    .nav-link:hover::after {
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
       transform: scaleX(1);
+    }
+
+    .nav-link.is-active {
+      color: rgb(255 255 255);
+    }
+
+    .nav-link:focus-visible,
+    .mobile-link:focus-visible,
+    #menu-toggle:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .mobile-link.is-active {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgb(255 255 255);
     }
     .product-card {
       isolation: isolate;
@@ -345,6 +377,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .app-tile { animation: none; }
       .hero-name { animation: none; }
     }
@@ -414,7 +447,7 @@
 
 <body class="bg-black text-white selection:bg-white selection:text-black">
   <!-- NAVBAR -->
-  <nav class="nav-shell fixed left-0 top-0 z-50 w-full px-6 py-4 shadow-2xl shadow-black/30 backdrop-blur-xl">
+  <nav id="site-nav" class="nav-shell fixed left-0 top-0 z-50 w-full px-6 py-4" aria-label="Main">
     <div class="mx-auto flex w-full max-w-6xl items-center justify-between">
       <a href="#home" class="group inline-flex items-center" aria-label="Ajay Kokcha home">
         <span class="nav-brand-name text-xl font-bold tracking-wide md:text-2xl" style="font-family: Raleway, sans-serif;">
@@ -468,14 +501,14 @@
 
       <div
         id="mobile-menu"
-        class="absolute left-6 right-6 top-full mt-3 hidden rounded-2xl border border-white/10 bg-black/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl md:hidden"
+        class="absolute left-6 right-6 top-full mt-3 hidden rounded-2xl border border-white/10 bg-zinc-950 p-3 shadow-2xl shadow-black/60 md:hidden"
       >
         <ul class="flex flex-col gap-2 text-sm font-medium text-gray-300">
-          <li><a href="#about" class="block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">About</a></li>
-          <li><a href="#skills" class="block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Skills</a></li>
-          <li><a href="#experience" class="block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Experience</a></li>
-          <li><a href="#projects" class="block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Projects</a></li>
-          <li><a href="#contact" class="block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Contact</a></li>
+          <li><a href="#about" class="mobile-link block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">About</a></li>
+          <li><a href="#skills" class="mobile-link block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Skills</a></li>
+          <li><a href="#experience" class="mobile-link block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Experience</a></li>
+          <li><a href="#projects" class="mobile-link block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Projects</a></li>
+          <li><a href="#contact" class="mobile-link block rounded-xl px-4 py-3 transition hover:bg-white hover:text-black">Contact</a></li>
           <li>
             <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-button flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold text-black transition duration-300">
               <span>Resume</span>
@@ -619,7 +652,7 @@
         </div>
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-5">
-          <article class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-black p-8 shadow-2xl shadow-black/20 lg:col-span-2">
+          <article class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-black p-8 shadow-2xl shadow-black/20 lg:col-span-2">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <div class="mb-8 inline-flex items-end gap-3">
@@ -648,7 +681,7 @@
           </article>
 
           <div class="grid grid-cols-1 gap-8 lg:col-span-3">
-            <article class="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 transition duration-300 hover:-translate-y-2">
+            <article class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 p-8 transition duration-300 hover:-translate-y-2">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <div class="mb-5 flex items-center gap-4">
@@ -669,7 +702,7 @@
               </p>
             </article>
 
-            <article class="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 transition duration-300 hover:-translate-y-2">
+            <article class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 p-8 transition duration-300 hover:-translate-y-2">
             <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/40"></div>
             <div class="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-full bg-white/10 blur-xl transition duration-300 group-hover:bg-white/20"></div>
 <div class="mb-5 flex items-center gap-4">
@@ -1592,6 +1625,45 @@
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMobileMenuOpen(false));
     });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        setMobileMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    // Nav turns solid once the page scrolls past the top
+    const siteNav = document.getElementById('site-nav');
+    const updateNav = () => siteNav.classList.toggle('is-scrolled', window.scrollY > 16);
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
+
+    // Highlight the nav link for the section in view
+    const navLinks = [...document.querySelectorAll('.nav-link, .mobile-link')];
+    const setActive = (id) => {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    const trackedSections = ['home', 'about', 'skills', 'certifications', 'experience', 'projects', 'education', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    trackedSections.forEach((section) => sectionObserver.observe(section));
   </script>
 </body>
 </html>
