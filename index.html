@@ -326,118 +326,7 @@
       font-variant-numeric: lining-nums;
     }
 
-    /* Projects */
-    .feat-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border-radius: 1.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 42%),
-        linear-gradient(160deg, rgba(24, 24, 27, 0.95), rgba(9, 9, 11, 0.98));
-      padding: 2rem;
-      transition: border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
-    }
 
-    .feat-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 2rem auto 2rem;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--c1), transparent);
-      opacity: 0.8;
-    }
-
-    .feat-card:hover {
-      border-color: color-mix(in srgb, var(--c1) 45%, transparent);
-      transform: translateY(-4px);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px color-mix(in srgb, var(--c1) 14%, transparent);
-    }
-
-    .feat-icon {
-      height: 4rem;
-      width: 4rem;
-      flex-shrink: 0;
-      border-radius: 1.1rem;
-      font-size: 1.25rem;
-    }
-
-    .feat-did svg {
-      color: var(--c1);
-    }
-
-    .proj-chip {
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 0.25rem 0.75rem;
-      font-size: 0.8rem;
-      color: rgb(212, 212, 216);
-    }
-
-    .proj-link {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: rgb(212, 212, 216);
-      text-decoration: underline;
-      text-decoration-color: rgba(255, 255, 255, 0.2);
-      text-underline-offset: 4px;
-      transition: color 200ms ease, text-decoration-color 200ms ease;
-    }
-
-    .proj-link:hover {
-      color: #fff;
-      text-decoration-color: var(--c1);
-    }
-
-    .proj-link:focus-visible {
-      outline: 2px solid #67e8f9;
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    .mini-card {
-      display: flex;
-      flex-direction: column;
-      border-radius: 1.25rem;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(24, 24, 27, 0.6);
-      padding: 1.5rem;
-      transition: border-color 250ms ease, background-color 250ms ease;
-    }
-
-    .mini-card:hover {
-      border-color: color-mix(in srgb, var(--c1) 40%, transparent);
-      background: rgba(24, 24, 27, 0.9);
-    }
-
-    .mini-icon {
-      height: 2.75rem;
-      width: 2.75rem;
-      flex-shrink: 0;
-      border-radius: 0.8rem;
-      font-size: 0.9rem;
-    }
-
-    .scratch-badge {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      gap: 0.35rem;
-      border-radius: 9999px;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      background: rgba(52, 211, 153, 0.10);
-      padding: 0.2rem 0.65rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: rgb(167, 243, 208);
-    }
 
     /* Experience timeline */
     .exp-timeline {
@@ -1926,6 +1815,245 @@
     }
 
     .hero-name, .cert-spotlight { will-change: background-position; }
+
+    /* Projects: App Store showcase */
+    .as-icon {
+      display: flex;
+      height: 3.6rem;
+      width: 3.6rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.95rem;
+      background: linear-gradient(145deg, var(--c1), var(--c2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px rgba(0, 0, 0, 0.35);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .as-icon-lg { height: 4.25rem; width: 4.25rem; border-radius: 1.1rem; font-size: 1.15rem; }
+    .as-icon-xl { position: relative; z-index: 1; height: 7.5rem; width: 7.5rem; border-radius: 1.9rem; font-size: 2.25rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 30px 60px rgba(0,0,0,0.5); }
+
+    .as-today {
+      display: grid;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      border: 1px solid color-mix(in srgb, var(--c1) 35%, transparent);
+      background:
+        radial-gradient(circle at 15% 30%, color-mix(in srgb, var(--c1) 30%, transparent), transparent 45%),
+        linear-gradient(160deg, #10151a, #0a0b0e);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (min-width: 900px) {
+      .as-today { grid-template-columns: 0.75fr 1.25fr; }
+    }
+
+    .as-today-art {
+      position: relative;
+      display: flex;
+      min-height: 14rem;
+      align-items: center;
+      justify-content: center;
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 14px),
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c1) 35%, transparent), transparent 65%);
+    }
+
+    .as-today-ring {
+      position: absolute;
+      height: 12rem;
+      width: 12rem;
+      border-radius: 9999px;
+      border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent);
+      box-shadow: 0 0 0 2.5rem color-mix(in srgb, var(--c1) 8%, transparent), 0 0 0 5rem color-mix(in srgb, var(--c1) 4%, transparent);
+    }
+
+    .as-today-body { padding: 1.75rem; }
+
+    @media (min-width: 768px) {
+      .as-today-body { padding: 2.25rem 2.5rem; }
+    }
+
+    .as-today-kicker { font-size: 0.8rem; font-weight: 600; color: #86efac; }
+    .as-today-title { margin-top: 0.4rem; font-size: 2.25rem; font-weight: 800; line-height: 1.05; color: #fff; }
+    .as-today-desc { margin-top: 0.75rem; max-width: 36rem; line-height: 1.7; color: rgb(212, 212, 216); }
+
+    .as-seg {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.25rem;
+    }
+
+    .as-seg button {
+      border-radius: 0.6rem;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgb(212, 212, 216);
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .as-seg button span { margin-left: 0.2rem; color: rgb(113, 113, 122); }
+    .as-seg button.is-on { background: #3f3f46; color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+    .as-seg button.is-on span { color: rgb(161, 161, 170); }
+    .as-seg button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+    .as-shelf {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) { .as-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .as-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .as-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background:
+        radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--c1) 12%, transparent), transparent 45%),
+        rgba(24, 24, 27, 0.6);
+      padding: 1rem 1.1rem 1.1rem;
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+
+    .as-row { min-width: 0; }
+
+    /* CurbTown: full-width "where it started" card on wide screens */
+    @media (min-width: 1024px) {
+      .as-row--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; }
+      .as-row--wide > .flex:first-child { order: 0; }
+    }
+
+    .as-row:hover { border-color: color-mix(in srgb, var(--c1) 40%, transparent); transform: translateY(-2px); }
+    .as-row[hidden] { display: none; }
+
+    .as-name { font-weight: 600; line-height: 1.3; color: #fff; }
+    .as-meta { margin-top: 0.1rem; font-size: 0.8rem; color: rgb(161, 161, 170); }
+
+    .as-rating { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.78rem; color: rgb(228, 228, 231); }
+    .as-rating-pill { border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0, 0, 0, 0.35); padding: 0.2rem 0.6rem; }
+
+    .as-scratch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.1);
+      padding: 0.1rem 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgb(167, 243, 208);
+    }
+
+    .as-view {
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.35rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #60a5fa;
+      transition: background-color 200ms ease;
+    }
+
+    .as-view:hover { background: rgba(255, 255, 255, 0.18); }
+    .as-view:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+    .as-headline { font-size: 0.9rem; line-height: 1.5; color: rgb(212, 212, 216); }
+
+    .as-tag {
+      border-radius: 0.45rem;
+      border: 1px solid color-mix(in srgb, var(--c1, #67e8f9) 30%, transparent);
+      background: color-mix(in srgb, var(--c1, #67e8f9) 10%, transparent);
+      padding: 0.15rem 0.5rem;
+      font-size: 0.72rem;
+      color: rgb(228, 228, 231);
+    }
+
+    .as-did { display: grid; gap: 0.5rem; list-style: none; padding: 0; font-size: 0.95rem; line-height: 1.55; color: rgb(228, 228, 231); }
+    .as-did svg { color: var(--c1, #67e8f9); }
+
+    .as-store {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      border-radius: 9999px;
+      background: #0a84ff;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      transition: background-color 200ms ease;
+    }
+
+    .as-store:hover { background: #3399ff; }
+    .as-store:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+
+    /* sheet */
+    .as-dialog {
+      width: min(100% - 1.5rem, 34rem);
+      max-height: min(88vh, 46rem);
+      margin: auto auto 0.75rem;
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.75rem;
+      background: #121318;
+      padding: 0.75rem 1.5rem 1.75rem;
+      color: #fff;
+      box-shadow: 0 -20px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (min-width: 640px) { .as-dialog { margin: auto; } }
+
+    .as-dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+    .as-dialog[open] { animation: sheetUp 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .as-grabber { margin: 0 auto 0.75rem; height: 0.3rem; width: 2.5rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.25); }
+
+    .as-close {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      display: flex;
+      height: 2rem;
+      width: 2rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgb(212, 212, 216);
+    }
+
+    .as-close:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .as-close:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+    .as-sheet-head { display: flex; align-items: flex-start; gap: 1rem; padding-right: 2.5rem; }
+    .as-sheet-title { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+    .as-sheet-meta { margin-top: 0.25rem; font-size: 0.85rem; color: rgb(161, 161, 170); }
+    .as-note { margin-top: 1rem; font-size: 0.8rem; color: rgb(113, 113, 122); }
+    .as-desc { margin-top: 1rem; line-height: 1.7; color: rgb(212, 212, 216); }
+    .as-sub { margin: 1.4rem 0 0.6rem; font-size: 0.8rem; font-weight: 600; color: rgb(113, 113, 122); }
+    #as-dialog-body .as-store { margin-top: 1.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .as-dialog[open] { animation: none; }
+    }
   </style>
 </head>
 
@@ -2668,243 +2796,359 @@
       <div class="pointer-events-none absolute right-[-10rem] top-40 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,_rgba(139,92,246,0.17),_transparent)]"></div>
 
       <div class="relative mx-auto max-w-6xl">
-        <div class="mb-14 text-center">
+        <div class="mb-12 text-center">
           <h2 class="mb-5 text-4xl font-bold md:text-5xl">
             Product Portfolio
           </h2>
           <p class="mx-auto max-w-2xl text-lg leading-8 text-gray-400">
-            Apps I've designed, built, and shipped for product companies and client teams, and what I worked on in each. Six of them I built from scratch.
+            11 apps I've designed, built, and shipped, 6 of them from scratch. Tap any app for the full story.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <article class="feat-card group" style="--c1:#22c55e;--c2:#065f46;">
-            <div class="flex items-start gap-4">
-              <span class="app-icon feat-icon" aria-hidden="true">SH</span>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-2xl font-semibold tracking-tight text-white">Supra Human</h3>
-                <p class="mt-1 text-sm text-zinc-400">Ayrin Digital · 2024–now · Health &amp; Fitness</p>
-              </div>
+        <!-- Featured: App Store "Today" style -->
+        <article class="as-today" style="--c1:#22c55e;--c2:#065f46;">
+          <div class="as-today-art" aria-hidden="true">
+            <span class="as-today-ring"></span>
+            <span class="as-icon as-icon-xl">SH</span>
+          </div>
+          <div class="as-today-body">
+            <p class="as-today-kicker">Featured · Ayrin Digital · 2024–now</p>
+            <h3 class="as-today-title font-display">Supra Human</h3>
+            <p class="as-today-desc">A coach-led fitness app with training plans, workout logging, nutrition guidance, real-time chat with coaches, and progress tracking.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="as-rating as-rating-pill"><span class="text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg></span>4.9<span class="text-zinc-500"> · 969</span></span>
+              <span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span>
+              <span class="as-tag">HealthKit</span><span class="as-tag">Real-time chat</span><span class="as-tag">Push notifications</span>
             </div>
+            <ul class="as-did mt-5"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built the iOS app from scratch, from architecture to App Store launch</span></li><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Led iOS technical direction for the client</span></li></ul>
+            <a class="as-store mt-6" href="https://apps.apple.com/us/app/id1569903470" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+          </div>
+        </article>
 
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <p class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-sm text-zinc-200">
-              <span class="text-amber-300" aria-hidden="true">★</span> 4.9 <span class="text-zinc-500">· 969 ratings</span>
-            </p><span class="scratch-badge"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span>
-            </div>
-
-            <p class="mt-5 leading-7 text-zinc-300">A coach-led fitness app with training plans, workout logging, nutrition guidance, real-time chat with coaches, and progress tracking.</p>
-
-            <div class="mt-6">
-              <p class="mb-3 text-sm font-medium text-zinc-500">What I did</p>
-              <ul class="feat-did space-y-2 text-[0.95rem] leading-7 text-zinc-200">
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Took the iOS app from architecture to App Store launch</span></li>
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Led iOS technical direction for the client</span></li>
-              </ul>
-            </div>
-
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="proj-chip">HealthKit</span>
-              <span class="proj-chip">Real-time chat</span>
-              <span class="proj-chip">Fitness</span>
-            </div>
-
-            <a href="https://apps.apple.com/us/app/id1569903470" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-7">
-              View on the App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-          </article>
-          <article class="feat-card group" style="--c1:#ec4899;--c2:#831843;">
-            <div class="flex items-start gap-4">
-              <span class="app-icon feat-icon" aria-hidden="true">HH</span>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-2xl font-semibold tracking-tight text-white">Hay House Unlimited Audio</h3>
-                <p class="mt-1 text-sm text-zinc-400">Mutual Mobile · 2019–22 · Audio &amp; Media</p>
-              </div>
-            </div>
-
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <p class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-sm text-zinc-200">
-              <span class="text-amber-300" aria-hidden="true">★</span> 4.9 <span class="text-zinc-500">· 8.6K ratings</span>
-            </p><span class="scratch-badge"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span>
-            </div>
-            <p class="mt-2 text-xs text-zinc-500">Now on the App Store as Empower You: Unlimited Audio</p>
-
-            <p class="mt-5 leading-7 text-zinc-300">Self-help audiobooks, guided meditations, and daily practices from Hay House authors, by subscription or single purchase.</p>
-
-            <div class="mt-6">
-              <p class="mb-3 text-sm font-medium text-zinc-500">What I did</p>
-              <ul class="feat-did space-y-2 text-[0.95rem] leading-7 text-zinc-200">
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Built and shipped the iOS app, now used by 50K+ people</span></li>
-              </ul>
-            </div>
-
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="proj-chip">Audio streaming</span>
-              <span class="proj-chip">Subscriptions</span>
-            </div>
-
-            <a href="https://apps.apple.com/us/app/empower-you-unlimited-audio/id1491157984" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-7">
-              View on the App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-          </article>
-          <article class="feat-card group" style="--c1:#a855f7;--c2:#4c1d95;">
-            <div class="flex items-start gap-4">
-              <span class="app-icon feat-icon" aria-hidden="true">At</span>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-2xl font-semibold tracking-tight text-white">Atoms · Atomic Habits</h3>
-                <p class="mt-1 text-sm text-zinc-400">Atomic Dev · 2023–24 · Habits &amp; Wellbeing</p>
-              </div>
-            </div>
-
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <p class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-sm text-zinc-200">
-              <span class="text-amber-300" aria-hidden="true">★</span> 4.8 <span class="text-zinc-500">· 11K ratings</span>
-            </p><span class="scratch-badge"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span>
-            </div>
-
-            <p class="mt-5 leading-7 text-zinc-300">The official Atomic Habits app, helping people build better routines one small habit at a time.</p>
-
-            <div class="mt-6">
-              <p class="mb-3 text-sm font-medium text-zinc-500">What I did</p>
-              <ul class="feat-did space-y-2 text-[0.95rem] leading-7 text-zinc-200">
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Built and shipped the iOS app, now used by 50K+ people</span></li>
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Launched the Apple Watch app and 4+ iOS and watchOS widgets</span></li>
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Improved code quality with a focus on Clean Architecture</span></li>
-              </ul>
-            </div>
-
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="proj-chip">watchOS</span>
-              <span class="proj-chip">WidgetKit</span>
-              <span class="proj-chip">Clean Architecture</span>
-            </div>
-
-            <a href="https://apps.apple.com/us/app/atoms-from-atomic-habits/id6474421906" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-7">
-              View on the App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-          </article>
-          <article class="feat-card group" style="--c1:#0ea5e9;--c2:#0c4a6e;">
-            <div class="flex items-start gap-4">
-              <span class="app-icon feat-icon" aria-hidden="true">Ex</span>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-2xl font-semibold tracking-tight text-white">Expedia</h3>
-                <p class="mt-1 text-sm text-zinc-400">Expedia Group · 2022–23 · Travel</p>
-              </div>
-            </div>
-
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              <p class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-sm text-zinc-200">
-              <span class="text-amber-300" aria-hidden="true">★</span> 4.8 <span class="text-zinc-500">· 6M ratings</span>
-            </p>
-            </div>
-
-            <p class="mt-5 leading-7 text-zinc-300">Expedia's iOS app for booking flights, hotels, and cars.</p>
-
-            <div class="mt-6">
-              <p class="mb-3 text-sm font-medium text-zinc-500">What I did</p>
-              <ul class="feat-did space-y-2 text-[0.95rem] leading-7 text-zinc-200">
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Built seat selection, bag selection, and add-ons in the flight booking flow</span></li>
-                <li class="flex gap-2.5"><svg class="mt-1.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Improved performance and stability: profiling with Instruments, fixing memory leaks and retain cycles</span></li>
-              </ul>
-            </div>
-
-            <div class="mt-6 flex flex-wrap gap-2">
-              <span class="proj-chip">Flight booking</span>
-              <span class="proj-chip">Instruments</span>
-              <span class="proj-chip">Agile</span>
-            </div>
-
-            <a href="https://apps.apple.com/us/app/expedia-hotels-flights-cars/id427916203" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-7">
-              View on the App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-          </article>
+        <!-- Shelf -->
+        <div class="mt-14 flex flex-wrap items-end justify-between gap-4">
+          <h3 class="text-2xl font-semibold text-white">More apps I've shipped</h3>
+          <div class="as-seg" role="group" aria-label="Filter apps">
+            <button type="button" class="is-on" data-filter="all" aria-pressed="true">All <span>10</span></button>
+            <button type="button" data-filter="scratch" aria-pressed="false">Built from scratch <span>5</span></button>
+            <button type="button" data-filter="store" aria-pressed="false">On the App Store <span>7</span></button>
+          </div>
         </div>
 
-        <h3 class="mb-6 mt-20 text-2xl font-semibold text-white">More apps I've worked on</h3>
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="mini-card" style="--c1:#14b8a6;--c2:#134e4a;">
-            <div class="flex items-center gap-3.5">
-              <span class="app-icon mini-icon" aria-hidden="true">Fi</span>
-              <div class="min-w-0">
-                <h4 class="font-semibold text-white">Fi Money</h4>
-                <p class="text-sm text-zinc-500">Mutual Mobile · 2019–22 · Fintech</p>
-              </div>
-            </div>
-            <p class="mt-4 text-[0.95rem] leading-7 text-zinc-400">A digital savings account with automatic expense sorting and automated mutual fund investments.</p>
-            <a href="https://apps.apple.com/us/app/fi-money-open-account-online/id1531564767" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-5">App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-          </article>
-          <article class="mini-card" style="--c1:#fb923c;--c2:#7c2d12;">
-            <div class="flex items-center gap-3.5">
-              <span class="app-icon mini-icon" aria-hidden="true">Dw</span>
-              <div class="min-w-0">
-                <h4 class="font-semibold text-white">Dealerware</h4>
-                <p class="text-sm text-zinc-500">Mutual Mobile · 2019–22 · Mobility</p>
-              </div>
-            </div>
-            <p class="mt-4 text-[0.95rem] leading-7 text-zinc-400">Premium car rental platform for Audi vehicle bookings, formerly Silvercar.</p>
-            <a href="https://apps.apple.com/us/app/dealerware/id1168703299" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-5">App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-          </article>
-          <article class="mini-card" style="--c1:#3b82f6;--c2:#1e3a8a;">
-            <div class="flex items-center gap-3.5">
-              <span class="app-icon mini-icon" aria-hidden="true">TC</span>
-              <div class="min-w-0">
-                <h4 class="font-semibold text-white">TransCore MD &amp; NC</h4>
-                <p class="text-sm text-zinc-500">Mutual Mobile · 2019–22 · Government</p>
-              </div>
-            </div>
-            <p class="mt-4 text-[0.95rem] leading-7 text-zinc-400">Government apps for traffic and toll management.</p>
-          </article>
-          <article class="mini-card" style="--c1:#eab308;--c2:#713f12;">
-            <div class="flex items-center gap-3.5">
-              <span class="app-icon mini-icon" aria-hidden="true">Er</span>
-              <div class="min-w-0">
-                <h4 class="font-semibold text-white">ERCOT</h4>
-                <p class="text-sm text-zinc-500">Mutual Mobile · 2019–22 · Energy</p>
-                  <span class="scratch-badge mt-2"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span>
-              </div>
-            </div>
-            <p class="mt-4 text-[0.95rem] leading-7 text-zinc-400">Real-time dashboards for the Texas power grid: grid conditions, supply and demand, fuel mix, and prices.</p>
-            <a href="https://apps.apple.com/us/app/ercot/id520829355" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-5">App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-          </article>
-          <article class="mini-card" style="--c1:#06b6d4;--c2:#164e63;">
-            <div class="flex items-center gap-3.5">
-              <span class="app-icon mini-icon" aria-hidden="true">BF</span>
-              <div class="min-w-0">
-                <h4 class="font-semibold text-white">BassForecast</h4>
-                <p class="text-sm text-zinc-500">Mutual Mobile · 2019–22 · Outdoors</p>
-              </div>
-            </div>
-            <p class="mt-4 text-[0.95rem] leading-7 text-zinc-400">Data-driven fishing forecasts that rate the best days and times to fish on your local water.</p>
-            <a href="https://apps.apple.com/us/app/bassforecast-bass-fishing-app/id1088297101" target="_blank" rel="noopener noreferrer" class="proj-link mt-auto pt-5">App Store <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-          </article>
-          <article class="mini-card" style="--c1:#f472b6;--c2:#701a75;">
-            <div class="flex items-center gap-3.5">
-              <span class="app-icon mini-icon" aria-hidden="true">CN</span>
-              <div class="min-w-0">
-                <h4 class="font-semibold text-white">Crustacean Nation</h4>
-                <p class="text-sm text-zinc-500">Mutual Mobile · 2019–22 · Events</p>
-                  <span class="scratch-badge mt-2"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span>
-              </div>
-            </div>
-            <p class="mt-4 text-[0.95rem] leading-7 text-zinc-400">Membership and event app for MODO Payments, with tickets and exclusive perks.</p>
-          </article>
-          <article class="mini-card first-card sm:col-span-2 lg:col-span-3" style="--c1:#818cf8;--c2:#312e81;">
-            <div class="flex flex-col gap-5 md:flex-row md:items-center md:gap-8">
-              <div class="flex items-center gap-3.5 md:w-72 md:shrink-0">
-                <span class="app-icon mini-icon" aria-hidden="true">CT</span>
-                <div class="min-w-0">
-                  <h4 class="font-semibold text-white">CurbTown</h4>
-                  <p class="text-sm text-zinc-500">Relfor Labs · 2017–19 · Logistics</p>
-                  <span class="scratch-badge mt-2"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span>
+        <ul class="as-shelf mt-6" id="as-shelf">
+            <li class="as-row" data-filters="scratch store" style="--c1:#ec4899;--c2:#831843;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">HH</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">Hay House Unlimited Audio</h3>
+                  <p class="as-meta">Audio &amp; Media · Mutual Mobile</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="as-rating"><span class="text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg></span>4.9<span class="text-zinc-500"> · 8.6K</span></span><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>From scratch</span></div>
                 </div>
+                <button type="button" class="as-view" data-app="hayhouse" aria-haspopup="dialog" aria-label="View details for Hay House Unlimited Audio">View</button>
               </div>
-              <p class="text-[0.95rem] leading-7 text-zinc-400"><span class="font-medium text-indigo-200">Where it started.</span> From my first iOS role: a last-mile delivery platform with separate customer and driver apps, built in Swift and UIKit.</p>
-            </div>
-          </article>
-        </div>
+              <p class="as-headline">Built from scratch, now used by 50K+ people</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Audio streaming</span><span class="as-tag">Subscriptions</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#ec4899;--c2:#831843;" aria-hidden="true">HH</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">Hay House Unlimited Audio</h3>
+                    <p class="as-sheet-meta">Audio &amp; Media · Mutual Mobile · 2019–22</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"><span class="as-rating as-rating-pill"><span class="text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg></span>4.9<span class="text-zinc-500"> · 8.6K</span></span><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span></div>
+                  </div>
+                </div>
+                <p class="as-note">Now on the App Store as Empower You: Unlimited Audio</p>
+                <p class="as-desc">Self-help audiobooks, guided meditations, and daily practices from Hay House authors, by subscription or single purchase.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built and shipped the iOS app from scratch</span></li><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Now used by 50K+ people</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Audio streaming</span><span class="as-tag">Subscriptions</span></div>
+                <a class="as-store" href="https://apps.apple.com/us/app/empower-you-unlimited-audio/id1491157984" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+              </div>
+            </li>
+            <li class="as-row" data-filters="scratch store" style="--c1:#a855f7;--c2:#4c1d95;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">At</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">Atoms · Atomic Habits</h3>
+                  <p class="as-meta">Habits &amp; Wellbeing · Atomic Dev</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="as-rating"><span class="text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg></span>4.8<span class="text-zinc-500"> · 11K</span></span><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>From scratch</span></div>
+                </div>
+                <button type="button" class="as-view" data-app="atoms" aria-haspopup="dialog" aria-label="View details for Atoms · Atomic Habits">View</button>
+              </div>
+              <p class="as-headline">Apple Watch app and 4+ widgets, 50K+ users</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">watchOS</span><span class="as-tag">WidgetKit</span><span class="as-tag">Clean Architecture</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#a855f7;--c2:#4c1d95;" aria-hidden="true">At</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">Atoms · Atomic Habits</h3>
+                    <p class="as-sheet-meta">Habits &amp; Wellbeing · Atomic Dev · 2023–24</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"><span class="as-rating as-rating-pill"><span class="text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg></span>4.8<span class="text-zinc-500"> · 11K</span></span><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">The official Atomic Habits app, helping people build better routines one small habit at a time.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built and shipped the iOS app from scratch, now used by 50K+ people</span></li><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Launched the Apple Watch app and 4+ iOS and watchOS widgets</span></li><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Improved code quality with a focus on Clean Architecture</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">watchOS</span><span class="as-tag">WidgetKit</span><span class="as-tag">Clean Architecture</span></div>
+                <a class="as-store" href="https://apps.apple.com/us/app/atoms-from-atomic-habits/id6474421906" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+              </div>
+            </li>
+            <li class="as-row" data-filters="store" style="--c1:#0ea5e9;--c2:#0c4a6e;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">Ex</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">Expedia</h3>
+                  <p class="as-meta">Travel · Expedia Group</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="as-rating"><span class="text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg></span>4.8<span class="text-zinc-500"> · 6M</span></span></div>
+                </div>
+                <button type="button" class="as-view" data-app="expedia" aria-haspopup="dialog" aria-label="View details for Expedia">View</button>
+              </div>
+              <p class="as-headline">Seat selection, bag selection, and add-ons</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Flight booking</span><span class="as-tag">Instruments</span><span class="as-tag">Performance</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#0ea5e9;--c2:#0c4a6e;" aria-hidden="true">Ex</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">Expedia</h3>
+                    <p class="as-sheet-meta">Travel · Expedia Group · 2022–23</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"><span class="as-rating as-rating-pill"><span class="text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg></span>4.8<span class="text-zinc-500"> · 6M</span></span></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">Expedia&#x27;s iOS app for booking flights, hotels, and cars.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built seat selection, bag selection, and add-ons in the flight booking flow</span></li><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Improved performance and stability: profiling with Instruments, fixing memory leaks and retain cycles</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Flight booking</span><span class="as-tag">Instruments</span><span class="as-tag">Performance</span></div>
+                <a class="as-store" href="https://apps.apple.com/us/app/expedia-hotels-flights-cars/id427916203" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+              </div>
+            </li>
+            <li class="as-row" data-filters="store" style="--c1:#14b8a6;--c2:#134e4a;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">Fi</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">Fi Money</h3>
+                  <p class="as-meta">Fintech · Mutual Mobile</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"></div>
+                </div>
+                <button type="button" class="as-view" data-app="fi" aria-haspopup="dialog" aria-label="View details for Fi Money">View</button>
+              </div>
+              <p class="as-headline">Neo-banking: savings, spending, and investments</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Banking</span><span class="as-tag">Investments</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#14b8a6;--c2:#134e4a;" aria-hidden="true">Fi</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">Fi Money</h3>
+                    <p class="as-sheet-meta">Fintech · Mutual Mobile · 2019–22</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">A digital savings account with automatic expense sorting and automated mutual fund investments.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>iOS development at Mutual Mobile</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Banking</span><span class="as-tag">Investments</span></div>
+                <a class="as-store" href="https://apps.apple.com/us/app/fi-money-open-account-online/id1531564767" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+              </div>
+            </li>
+            <li class="as-row" data-filters="store" style="--c1:#fb923c;--c2:#7c2d12;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">Dw</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">Dealerware</h3>
+                  <p class="as-meta">Mobility · Mutual Mobile</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"></div>
+                </div>
+                <button type="button" class="as-view" data-app="dealerware" aria-haspopup="dialog" aria-label="View details for Dealerware">View</button>
+              </div>
+              <p class="as-headline">Premium Audi rentals, formerly Silvercar</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Rentals</span><span class="as-tag">Bookings</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#fb923c;--c2:#7c2d12;" aria-hidden="true">Dw</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">Dealerware</h3>
+                    <p class="as-sheet-meta">Mobility · Mutual Mobile · 2019–22</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">Premium car rental platform for Audi vehicle bookings, formerly Silvercar.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>iOS development at Mutual Mobile</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Rentals</span><span class="as-tag">Bookings</span></div>
+                <a class="as-store" href="https://apps.apple.com/us/app/dealerware/id1168703299" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+              </div>
+            </li>
+            <li class="as-row" data-filters="" style="--c1:#3b82f6;--c2:#1e3a8a;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">TC</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">TransCore MD &amp; NC</h3>
+                  <p class="as-meta">Government · Mutual Mobile</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"></div>
+                </div>
+                <button type="button" class="as-view" data-app="transcore" aria-haspopup="dialog" aria-label="View details for TransCore MD &amp; NC">View</button>
+              </div>
+              <p class="as-headline">Traffic and toll management apps</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Tolling</span><span class="as-tag">Public sector</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#3b82f6;--c2:#1e3a8a;" aria-hidden="true">TC</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">TransCore MD &amp; NC</h3>
+                    <p class="as-sheet-meta">Government · Mutual Mobile · 2019–22</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">Government apps for traffic and toll management.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>iOS development at Mutual Mobile</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Tolling</span><span class="as-tag">Public sector</span></div>
+                <p class="as-note">No longer listed on the App Store.</p>
+              </div>
+            </li>
+            <li class="as-row" data-filters="scratch store" style="--c1:#eab308;--c2:#713f12;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">Er</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">ERCOT</h3>
+                  <p class="as-meta">Energy · Mutual Mobile</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>From scratch</span></div>
+                </div>
+                <button type="button" class="as-view" data-app="ercot" aria-haspopup="dialog" aria-label="View details for ERCOT">View</button>
+              </div>
+              <p class="as-headline">Built from scratch: real-time Texas grid data</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Real-time data</span><span class="as-tag">Dashboards</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#eab308;--c2:#713f12;" aria-hidden="true">Er</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">ERCOT</h3>
+                    <p class="as-sheet-meta">Energy · Mutual Mobile · 2019–22</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">Real-time dashboards for the Texas power grid: grid conditions, supply and demand, fuel mix, and prices.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built the iOS app from scratch</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Real-time data</span><span class="as-tag">Dashboards</span></div>
+                <a class="as-store" href="https://apps.apple.com/us/app/ercot/id520829355" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+              </div>
+            </li>
+            <li class="as-row" data-filters="store" style="--c1:#06b6d4;--c2:#164e63;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">BF</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">BassForecast</h3>
+                  <p class="as-meta">Outdoors · Mutual Mobile</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"></div>
+                </div>
+                <button type="button" class="as-view" data-app="bass" aria-haspopup="dialog" aria-label="View details for BassForecast">View</button>
+              </div>
+              <p class="as-headline">Data-driven fishing forecasts</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Forecasts</span><span class="as-tag">Weather data</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#06b6d4;--c2:#164e63;" aria-hidden="true">BF</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">BassForecast</h3>
+                    <p class="as-sheet-meta">Outdoors · Mutual Mobile · 2019–22</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">Data-driven fishing forecasts that rate the best days and times to fish on your local water.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>iOS development at Mutual Mobile</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Forecasts</span><span class="as-tag">Weather data</span></div>
+                <a class="as-store" href="https://apps.apple.com/us/app/bassforecast-bass-fishing-app/id1088297101" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+              </div>
+            </li>
+            <li class="as-row" data-filters="scratch" style="--c1:#f472b6;--c2:#701a75;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">CN</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">Crustacean Nation</h3>
+                  <p class="as-meta">Events · Mutual Mobile</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>From scratch</span></div>
+                </div>
+                <button type="button" class="as-view" data-app="crustacean" aria-haspopup="dialog" aria-label="View details for Crustacean Nation">View</button>
+              </div>
+              <p class="as-headline">Built from scratch: memberships and tickets</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Ticketing</span><span class="as-tag">Memberships</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#f472b6;--c2:#701a75;" aria-hidden="true">CN</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">Crustacean Nation</h3>
+                    <p class="as-sheet-meta">Events · Mutual Mobile · 2019–22</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">Membership and event app for MODO Payments, with tickets and exclusive perks.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built the iOS app from scratch</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Ticketing</span><span class="as-tag">Memberships</span></div>
+                <p class="as-note">No longer listed on the App Store.</p>
+              </div>
+            </li>
+            <li class="as-row as-row--wide" data-filters="scratch" style="--c1:#818cf8;--c2:#312e81;">
+              <div class="flex items-start gap-3.5">
+                <span class="as-icon" aria-hidden="true">CT</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="as-name">CurbTown</h3>
+                  <p class="as-meta">Logistics · Relfor Labs</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>From scratch</span></div>
+                </div>
+                <button type="button" class="as-view" data-app="curbtown" aria-haspopup="dialog" aria-label="View details for CurbTown">View</button>
+              </div>
+              <p class="as-headline">Where it started: customer and driver apps</p>
+              <div class="flex flex-wrap gap-1.5"><span class="as-tag">Swift</span><span class="as-tag">UIKit</span><span class="as-tag">Logistics</span></div>
+              <div class="as-details" hidden>
+                <div class="as-sheet-head">
+                  <span class="as-icon as-icon-lg" style="--c1:#818cf8;--c2:#312e81;" aria-hidden="true">CT</span>
+                  <div class="min-w-0">
+                    <h3 class="as-sheet-title">CurbTown</h3>
+                    <p class="as-sheet-meta">Logistics · Relfor Labs · 2017–19</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2"><span class="as-scratch"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20H20M6 20V11L12 6L18 11V20M10 20V14H14V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built from scratch</span></div>
+                  </div>
+                </div>
+                
+                <p class="as-desc">From my first iOS role: a last-mile delivery platform with separate customer and driver apps, built in Swift and UIKit.</p>
+                <p class="as-sub">What I did</p>
+                <ul class="as-did"><li class="flex gap-2.5"><svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built the iOS apps from scratch in Swift and UIKit</span></li></ul>
+                <p class="as-sub">Tech &amp; features</p>
+                <div class="flex flex-wrap gap-2"><span class="as-tag">Swift</span><span class="as-tag">UIKit</span><span class="as-tag">Logistics</span></div>
+                <p class="as-note">No longer listed on the App Store.</p>
+              </div>
+            </li>
+        </ul>
 
-        <p class="mt-10 text-center text-xs text-zinc-500">Ratings from the US App Store, December 2026.</p>
+        <p class="mt-8 text-center text-xs text-zinc-500">Ratings from the US App Store, December 2026.</p>
       </div>
+
+      <!-- Detail sheet -->
+      <dialog class="as-dialog" id="as-dialog" aria-label="App details">
+        <div class="as-grabber" aria-hidden="true"></div>
+        <button type="button" class="as-close" id="as-close" aria-label="Close">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <div id="as-dialog-body"></div>
+      </dialog>
     </section>
 
     <!-- EDUCATION SECTION -->
@@ -3326,6 +3570,35 @@
         entries.forEach((entry) => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting));
       }, { rootMargin: '200px 0px' });
       sections.forEach((section) => observer.observe(section));
+    })();
+
+    // Projects: filters and the detail sheet
+    (() => {
+      const shelf = document.getElementById('as-shelf');
+      if (!shelf) return;
+      const rows = [...shelf.querySelectorAll('.as-row')];
+      const segs = [...document.querySelectorAll('.as-seg button')];
+      segs.forEach((btn) => btn.addEventListener('click', () => {
+        segs.forEach((b) => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+        const f = btn.dataset.filter;
+        rows.forEach((row) => { row.hidden = f !== 'all' && !row.dataset.filters.split(' ').includes(f); });
+      }));
+
+      const dialog = document.getElementById('as-dialog');
+      const body = document.getElementById('as-dialog-body');
+      let opener = null;
+      shelf.querySelectorAll('.as-view').forEach((btn) => btn.addEventListener('click', () => {
+        const row = btn.closest('.as-row');
+        body.innerHTML = row.querySelector('.as-details').innerHTML;
+        dialog.style.setProperty('--c1', row.style.getPropertyValue('--c1'));
+        dialog.style.setProperty('--c2', row.style.getPropertyValue('--c2'));
+        opener = btn;
+        if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+      }));
+      const close = () => { dialog.close ? dialog.close() : dialog.removeAttribute('open'); };
+      document.getElementById('as-close').addEventListener('click', close);
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); });
+      dialog.addEventListener('close', () => { if (opener) opener.focus(); });
     })();
   </script>
 </body>
