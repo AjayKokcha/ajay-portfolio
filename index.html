@@ -1927,6 +1927,10 @@
       .desk-mug { left: -3.25rem; bottom: 1.4rem; }
       .desk-pad { right: -1.75rem; bottom: 1rem; }
     }
+
+    @media (hover: hover) {
+      .menu-btn:hover { background: #fff; color: #000; }
+    }
   </style>
 </head>
 
@@ -1943,7 +1947,7 @@
       <button
         id="menu-toggle"
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white transition hover:bg-white hover:text-black md:hidden"
+        class="menu-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white transition md:hidden"
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label="Open navigation menu"
@@ -3091,7 +3095,7 @@
             <button type="button" class="chat-chip" data-text="Hi Ajay, just saying hello!">👋 Just saying hi</button>
           </div>
 
-          <form class="chat-compose" id="chat-form" action="mailto:ajaykokcha@gmail.com" method="get">
+          <form class="chat-compose" id="chat-form" action="#contact">
             <label for="chat-input" class="sr-only">Your message to Ajay</label>
             <input id="chat-input" name="body" type="text" autocomplete="off" placeholder="Message" />
             <button type="submit" class="chat-send" id="chat-send" aria-label="Send message by email" disabled>
