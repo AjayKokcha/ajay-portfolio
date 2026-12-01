@@ -18,34 +18,51 @@ I'm a Lead Engineer working on iOS, with 9+ years of building and shipping apps 
 
 ## Built with
 
-- HTML in a single page, no framework and no build step
-- [Tailwind CSS](https://tailwindcss.com/) through the Play CDN, with a few custom styles for the gradients, phone mockup, and cards
-- [Raleway](https://fonts.google.com/specimen/Raleway) from Google Fonts for display text
-- A few lines of plain JavaScript for the mobile menu
+- HTML in a single page, no framework
+- [Tailwind CSS](https://tailwindcss.com/) v3, compiled ahead of time into `styles.css` (no in-browser compiler), plus custom styles in `index.html`
+- [Raleway](https://fonts.google.com/specimen/Raleway) and [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) from Google Fonts
+- Plain JavaScript for the menu, nav state, Skills editor, chat, and boarding pass
 
-It's responsive down to small phones and respects reduced-motion settings.
+It's responsive down to small phones, pauses animations that are off screen, and respects reduced-motion settings.
 
 ## Project structure
 
 ```
 ajay-portfolio/
-├── index.html            # the whole site: markup, styles, and the menu script
-├── resume.pdf            # resume linked from the nav, hero dock, and contact section
-├── og-image.png          # 1200×630 preview shown when the link is shared
-├── favicon.ico           # browser tab and Google Search icon (16, 32, 48 px)
-├── favicon-192.png       # high-resolution icon
-└── apple-touch-icon.png  # icon for iOS home screens
+├── index.html                    # the whole site: markup, custom styles, scripts
+├── styles.css                    # compiled Tailwind CSS (generated, don't edit by hand)
+├── src/input.css                 # Tailwind entry file
+├── tailwind.config.js            # Tailwind settings (scans index.html)
+├── package.json                  # build:css and watch:css scripts
+├── resume.pdf                    # resume linked from the nav, hero dock, and contact
+├── claude-certified-architect-*  # Credly badge images and certificate PDF
+├── og-image.png                  # 1200×630 preview shown when the link is shared
+├── favicon.ico                   # browser tab and Google Search icon (16, 32, 48 px)
+├── favicon-192.png               # high-resolution icon
+└── apple-touch-icon.png          # icon for iOS home screens
 ```
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the folder so relative links like `/favicon.ico` resolve:
+Serve the folder so relative links like `/favicon.ico` resolve:
 
 ```sh
 python3 -m http.server 5500
 ```
 
 Then visit <http://127.0.0.1:5500/>.
+
+## Rebuilding the CSS
+
+`styles.css` only contains the Tailwind classes that `index.html` uses. After adding or changing Tailwind classes, rebuild it (Node.js required):
+
+```sh
+npm install          # first time only
+npm run build:css    # one-off build
+npm run watch:css    # or rebuild on every save while editing
+```
+
+Commit the updated `styles.css` along with `index.html`.
 
 ## Updating content
 
